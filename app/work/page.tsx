@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import TorilabShowcase from "@/components/TorilabShowcase";
-import PersonalProjectsList from "@/components/PersonalProjectsList";
 
 export const metadata: Metadata = {
   title: "Portfolio | Duc (Daniel) Ngo",
@@ -166,32 +165,6 @@ const timeline = [
   },
 ];
 
-/* ─── Study ──────────────────────────────────────────────────── */
-
-const studyTimeline = [
-  {
-    period: "August 2018 – May 2022",
-    degree: "Data Science Major, Computer Science Minor",
-    school: "Macalester College",
-    location: "Saint Paul, Minnesota, United States",
-    highlights: [
-      "GPA 3.9 / 4.0",
-      "Best In-Show & Best Insight, 2022 DataFest Competition",
-      "#1, May 2021 Kaggle Tabular Playground",
-    ],
-  },
-  {
-    period: "August 2011 – May 2018",
-    degree: "High School Diploma, Natural Science Track",
-    school: "Hanoi Amsterdam High School for the Gifted",
-    location: "Hanoi, Vietnam",
-    highlights: [
-      "One of Vietnam's top selective high schools",
-      "Natural Science specialization",
-    ],
-  },
-];
-
 /* ─── Page ───────────────────────────────────────────────────── */
 
 export default function PortfolioPage() {
@@ -215,28 +188,28 @@ export default function PortfolioPage() {
 
         {/* Bio + compact timeline */}
         <div className="flex-1 flex flex-col justify-center">
-          <p className="text-xs font-semibold text-[#0A7BFF] uppercase tracking-wide mb-3">
+          <p className="text-xs font-semibold text-accent uppercase tracking-wide mb-3">
             Currently at TORILAB · Hanoi, Vietnam
           </p>
-          <h1 className="font-[family-name:var(--font-playfair)] text-4xl md:text-5xl font-bold text-[#05070D] mb-5">
+          <h1 className="font-[family-name:var(--font-playfair)] text-4xl md:text-5xl font-bold text-text mb-5">
             Hi, I&apos;m Duc (Daniel) Ngo.
           </h1>
-          <p className="text-base text-[#5A2E12] leading-relaxed mb-8">
+          <p className="text-base text-muted leading-relaxed mb-8">
             I build analytics systems, BI dashboards, and AI-powered data workflows that
             help teams measure performance, understand users, and make better decisions.
           </p>
 
           <div>
-            <p className="text-xs font-semibold text-[#5A2E12] uppercase tracking-wide mb-4">
+            <p className="text-xs font-semibold text-muted uppercase tracking-wide mb-4">
               Where I&apos;ve Worked
             </p>
-            <div className="divide-y divide-[#D8DFEA]">
+            <div className="divide-y divide-border">
               {timeline.map((item) => (
                 <div key={item.company} className="flex items-baseline gap-4 py-3.5">
-                  <span className="text-xs text-[#5A2E12] w-40 shrink-0">{item.period}</span>
-                  <span className="text-sm text-[#05070D]">
+                  <span className="text-xs text-muted w-40 shrink-0">{item.period}</span>
+                  <span className="text-sm text-text">
                     <span className="font-semibold">{item.role}</span>{" "}
-                    <span className="text-[#0A7BFF]">@ {item.company}</span>
+                    <span className="text-accent">@ {item.company}</span>
                   </span>
                 </div>
               ))}
@@ -252,7 +225,7 @@ export default function PortfolioPage() {
 
       {/* ── Case Studies ─────────────────────────────────────── */}
       <section className="mb-24">
-        <h2 className="font-[family-name:var(--font-playfair)] text-2xl font-bold text-[#05070D] mb-10">
+        <h2 className="font-[family-name:var(--font-playfair)] text-2xl font-bold text-text mb-10">
           Selected Case Studies
         </h2>
         <div className="space-y-14">
@@ -260,10 +233,10 @@ export default function PortfolioPage() {
             <article
               key={cs.id}
               id={cs.id}
-              className="border border-[#D8DFEA] rounded-2xl bg-white overflow-hidden card-hover"
+              className="border border-border rounded-2xl bg-bg-card overflow-hidden card-hover"
             >
               {cs.image && (
-                <div className="relative w-full aspect-[3/1] overflow-hidden border-b border-[#D8DFEA] bg-[#F5F7FA]">
+                <div className="relative w-full aspect-[3/1] overflow-hidden border-b border-border bg-bg">
                   <Image
                     src={cs.image}
                     alt={cs.imageAlt ?? cs.title}
@@ -274,18 +247,18 @@ export default function PortfolioPage() {
                 </div>
               )}
 
-              <div className="p-8 border-b border-[#D8DFEA]">
+              <div className="p-8 border-b border-border">
                 <div className="flex items-center gap-2 mb-3">
-                  <span className="text-xs font-medium text-[#0A7BFF] bg-[#F5F7FA] px-2.5 py-1 rounded-full">
+                  <span className="text-xs font-medium text-accent bg-bg px-2.5 py-1 rounded-full">
                     {cs.company}
                   </span>
-                  <span className="text-xs text-[#5A2E12]">{cs.period}</span>
-                  <span className="text-xs text-[#5A2E12]">Case study {i + 1}</span>
+                  <span className="text-xs text-muted">{cs.period}</span>
+                  <span className="text-xs text-muted">Case study {i + 1}</span>
                 </div>
-                <h3 className="font-[family-name:var(--font-playfair)] text-2xl font-bold text-[#05070D] mb-2">
+                <h3 className="font-[family-name:var(--font-playfair)] text-2xl font-bold text-text mb-2">
                   {cs.title}
                 </h3>
-                <p className="text-[#5A2E12] text-base leading-relaxed">{cs.subtitle}</p>
+                <p className="text-muted text-base leading-relaxed">{cs.subtitle}</p>
               </div>
 
               <div className="p-8 grid md:grid-cols-3 gap-8">
@@ -297,23 +270,23 @@ export default function PortfolioPage() {
                     { label: "Impact", text: cs.impact },
                   ].map(({ label, text }) => (
                     <div key={label}>
-                      <h4 className="text-xs font-semibold text-[#5A2E12] uppercase tracking-wide mb-2">
+                      <h4 className="text-xs font-semibold text-muted uppercase tracking-wide mb-2">
                         {label}
                       </h4>
-                      <p className="text-sm text-[#05070D] leading-relaxed">{text}</p>
+                      <p className="text-sm text-text leading-relaxed">{text}</p>
                     </div>
                   ))}
                 </div>
                 <div className="space-y-6">
                   <div>
-                    <h4 className="text-xs font-semibold text-[#5A2E12] uppercase tracking-wide mb-3">
+                    <h4 className="text-xs font-semibold text-muted uppercase tracking-wide mb-3">
                       Key Metrics
                     </h4>
                     <ul className="space-y-2">
                       {cs.metrics.map((m) => (
                         <li
                           key={m}
-                          className="text-sm font-medium text-[#0A7BFF] bg-[#F5F7FA] px-3 py-2 rounded-lg"
+                          className="text-sm font-medium text-accent bg-bg px-3 py-2 rounded-lg"
                         >
                           {m}
                         </li>
@@ -321,14 +294,14 @@ export default function PortfolioPage() {
                     </ul>
                   </div>
                   <div>
-                    <h4 className="text-xs font-semibold text-[#5A2E12] uppercase tracking-wide mb-3">
+                    <h4 className="text-xs font-semibold text-muted uppercase tracking-wide mb-3">
                       Tools
                     </h4>
                     <div className="flex flex-wrap gap-1.5">
                       {cs.tools.map((t) => (
                         <span
                           key={t}
-                          className="text-xs bg-[#F5F7FA] border border-[#D8DFEA] text-[#5A2E12] px-2 py-1 rounded"
+                          className="text-xs bg-bg border border-border text-muted px-2 py-1 rounded"
                         >
                           {t}
                         </span>
@@ -343,74 +316,13 @@ export default function PortfolioPage() {
       </section>
 
       {/* ── Section separator ────────────────────────────────── */}
-      <div className="border-t-2 border-[#D8DFEA] my-4" />
+      <div className="border-t-2 border-border my-4" />
 
-      {/* ── WHERE I'VE STUDIED ───────────────────────────────── */}
-      <section className="py-16 mb-4">
-        <h2 className="font-[family-name:var(--font-playfair)] text-3xl font-bold text-[#05070D] mb-10">
-          Where I&apos;ve Studied
-        </h2>
-        <div className="space-y-6">
-          {studyTimeline.map((s) => (
-            <div
-              key={s.school}
-              className="border border-[#D8DFEA] rounded-2xl bg-white p-8 card-hover"
-            >
-              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-2 mb-4">
-                <div>
-                  <p className="font-[family-name:var(--font-playfair)] text-lg font-bold text-[#05070D]">
-                    {s.school}
-                  </p>
-                  <p className="text-[#0A7BFF] text-sm font-medium mt-0.5">{s.degree}</p>
-                  <p className="text-xs text-[#5A2E12] mt-0.5">{s.location}</p>
-                </div>
-                <span className="text-xs text-[#5A2E12] shrink-0 md:text-right">{s.period}</span>
-              </div>
-              <ul className="space-y-1.5">
-                {s.highlights.map((h) => (
-                  <li key={h} className="flex items-start gap-2 text-sm text-[#05070D]">
-                    <span className="text-[#0A7BFF] mt-0.5 shrink-0">→</span>
-                    {h}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        <div className="grid grid-cols-3 gap-4 mt-8">
-          {[
-            { src: "/images/graduation-1.jpg", alt: "Macalester College graduation" },
-            { src: "/images/macalester-pic1.jpeg", alt: "Duc with Macalester friends at dinner" },
-            { src: "/images/macalester-group.jpeg", alt: "Duc with Macalester classmates" },
-          ].map((photo) => (
-            <div
-              key={photo.src}
-              className="relative aspect-[3/4] rounded-xl overflow-hidden shadow-sm img-zoom"
-            >
-              <Image src={photo.src} alt={photo.alt} fill className="object-cover" />
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ── Section separator ────────────────────────────────── */}
-      <div className="border-t-2 border-[#D8DFEA] my-4" />
-
-      {/* ── PERSONAL PROJECTS ────────────────────────────────── */}
+      {/* ── CTA: see all projects ────────────────────────────── */}
       <section className="py-16">
-        <h2 className="font-[family-name:var(--font-playfair)] text-3xl font-bold text-[#05070D] mb-3">
-          Personal Projects
-        </h2>
-        <p className="text-[#5A2E12] text-base mb-10">
-          Writing, music, and academic projects built outside of work.
-        </p>
-        <PersonalProjectsList />
-
-        {/* ── CTA: see all projects ──────────────────────────── */}
         <Link
           href="/projects"
-          className="group mt-12 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 rounded-2xl bg-gradient-to-r from-[#0A7BFF] to-[#063A99] p-8 shadow-md transition-transform hover:-translate-y-0.5 hover:shadow-xl"
+          className="group mt-12 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 rounded-2xl bg-gradient-to-r from-accent to-[#063A99] p-8 shadow-md transition-transform hover:-translate-y-0.5 hover:shadow-xl"
         >
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-white/70 mb-2">

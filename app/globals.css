@@ -1,23 +1,45 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---- Light theme (default) ---- */
+:root {
+  --c-bg: #F5F7FA;
+  --c-card: #FFFFFF;
+  --c-text: #05070D;
+  --c-muted: #5A2E12;
+  --c-muted-2: #8A8A8A;
+  --c-border: #D8DFEA;
+  --c-accent: #0A7BFF;
+  --c-accent-dark: #0646B8;
+  color-scheme: light;
+}
+
+/* ---- Dark theme ---- */
+.dark {
+  --c-bg: #0B1120;
+  --c-card: #141D30;
+  --c-text: #E9EEF6;
+  --c-muted: #AAB4C5;
+  --c-muted-2: #8B94A4;
+  --c-border: #26324A;
+  --c-accent: #3D93FF;
+  --c-accent-dark: #67A8FF;
+  color-scheme: dark;
+}
+
 @theme inline {
-  --color-bg: #F5F7FA;
-  --color-bg-card: #FFFFFF;
-  --color-text: #05070D;
-  --color-muted: #5A2E12;
-  --color-accent: #0A7BFF;
-  --color-accent-dark: #0646B8;
-  --color-secondary: #0646B8;
-  --color-soft: #F5F7FA;
-  --color-border: #D8DFEA;
+  --color-bg: var(--c-bg);
+  --color-bg-card: var(--c-card);
+  --color-text: var(--c-text);
+  --color-muted: var(--c-muted);
+  --color-muted-2: var(--c-muted-2);
+  --color-border: var(--c-border);
+  --color-accent: var(--c-accent);
+  --color-accent-dark: var(--c-accent-dark);
 
   --font-sans: var(--font-inter);
   --font-display: var(--font-playfair);
-}
-
-:root {
-  --background: #F5F7FA;
-  --foreground: #05070D;
 }
 
 * {
@@ -29,11 +51,12 @@ html {
 }
 
 body {
-  background-color: #F5F7FA;
-  color: #05070D;
+  background-color: var(--c-bg);
+  color: var(--c-text);
   font-family: var(--font-inter), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -48,6 +71,8 @@ a {
   text-decoration: none;
 }
 
+/* The hero keeps a dark gradient background in BOTH themes, so its
+   text stays light regardless of the active theme. */
 .hero-on-dark {
   color: #FFFFFF;
 }
@@ -70,6 +95,9 @@ a {
 .card-hover:hover {
   transform: translateY(-3px);
   box-shadow: 0 12px 32px rgba(6, 27, 95, 0.12);
+}
+.dark .card-hover:hover {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
 
 /* Image zoom inside a card */
@@ -94,7 +122,7 @@ a {
   left: 0;
   width: 0;
   height: 1.5px;
-  background-color: #0A7BFF;
+  background-color: var(--c-accent);
   transition: width 0.25s ease;
 }
 .link-underline:hover::after {
@@ -116,7 +144,7 @@ a {
 
 /* Local writing archive typography */
 .writing-article {
-  color: #05070D;
+  color: var(--c-text);
   font-size: 1.075rem;
   line-height: 1.85;
 }
@@ -132,7 +160,7 @@ a {
 .writing-article h2,
 .writing-article h3 {
   margin: 2.75rem 0 1rem;
-  color: #05070D;
+  color: var(--c-text);
   line-height: 1.2;
 }
 
@@ -145,15 +173,15 @@ a {
 }
 
 .writing-article a {
-  color: #0A7BFF;
+  color: var(--c-accent);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .writing-article blockquote {
-  border-left: 3px solid #0A7BFF;
+  border-left: 3px solid var(--c-accent);
   padding-left: 1.25rem;
-  color: #05070D;
+  color: var(--c-text);
   font-size: 1.2rem;
 }
 
@@ -171,7 +199,7 @@ a {
 
 .writing-article figcaption {
   margin-top: 0.65rem;
-  color: #5A2E12;
+  color: var(--c-muted);
   font-size: 0.85rem;
   line-height: 1.5;
   text-align: center;
@@ -180,7 +208,7 @@ a {
 .writing-article hr {
   margin: 2.25rem 0;
   border: 0;
-  border-top: 1px solid #D8DFEA;
+  border-top: 1px solid var(--c-border);
 }
 
 /* Fade-in up on load */

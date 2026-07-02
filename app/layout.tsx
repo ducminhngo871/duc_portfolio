@@ -39,8 +39,15 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${inter.variable} ${playfair.variable}`}
+      suppressHydrationWarning
     >
-      <body className="min-h-screen flex flex-col bg-[#F5F7FA] text-[#05070D] antialiased">
+      <body className="min-h-screen flex flex-col bg-bg text-text antialiased">
+        {/* Apply the saved theme before paint to avoid a flash of the wrong theme */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.classList.add('dark');}catch(e){}})();`,
+          }}
+        />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

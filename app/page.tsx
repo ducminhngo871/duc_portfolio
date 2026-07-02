@@ -131,7 +131,7 @@ export default function HomePage() {
           <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(360px,0.9fr)]">
           {/* Text */}
           <div className="animate-fade-in-up">
-            <p className="text-sm font-medium text-[#0A7BFF] mb-4 tracking-wide uppercase">
+            <p className="text-sm font-medium text-accent mb-4 tracking-wide uppercase">
               Currently at TORILAB · Hanoi, Vietnam
             </p>
             <h1 className="font-[family-name:var(--font-playfair)] text-5xl md:text-7xl font-bold !text-white leading-[1.05] mb-6 max-w-3xl">
@@ -205,12 +205,12 @@ export default function HomePage() {
       </section>
 
       {/* Site Directory */}
-      <section className="border-y border-[#D8DFEA] bg-white">
+      <section className="border-y border-border bg-bg-card">
         <div className="max-w-5xl mx-auto px-6 py-14">
-          <h2 className="font-[family-name:var(--font-playfair)] text-2xl font-bold text-[#05070D] mb-2">
+          <h2 className="font-[family-name:var(--font-playfair)] text-2xl font-bold text-text mb-2">
             Start here
           </h2>
-          <p className="text-[#5A2E12] text-sm mb-8">
+          <p className="text-muted text-sm mb-8">
             Not sure where to look? Here&apos;s how different visitors navigate the site.
           </p>
           <div className="grid md:grid-cols-3 gap-5">
@@ -240,14 +240,14 @@ export default function HomePage() {
               <Link
                 key={card.href}
                 href={card.href}
-                className="group block p-6 rounded-xl border border-[#D8DFEA] bg-[#F5F7FA] hover:border-[#0A7BFF] hover:bg-white card-hover"
+                className="group block p-6 rounded-xl border border-border bg-bg hover:border-accent hover:bg-bg-card card-hover"
               >
-                <p className="text-xs text-[#0A7BFF] font-medium mb-2">{card.label}</p>
-                <h3 className="font-[family-name:var(--font-playfair)] text-lg font-bold text-[#05070D] mb-2">
+                <p className="text-xs text-accent font-medium mb-2">{card.label}</p>
+                <h3 className="font-[family-name:var(--font-playfair)] text-lg font-bold text-text mb-2">
                   {card.title}
                 </h3>
-                <p className="text-sm text-[#5A2E12] leading-relaxed mb-4">{card.desc}</p>
-                <span className="text-sm text-[#0A7BFF] font-medium group-hover:underline">
+                <p className="text-sm text-muted leading-relaxed mb-4">{card.desc}</p>
+                <span className="text-sm text-accent font-medium group-hover:underline">
                   {card.cta} →
                 </span>
               </Link>
@@ -259,14 +259,14 @@ export default function HomePage() {
       {/* Featured Work */}
       <section className="max-w-5xl mx-auto px-6 py-16">
         <div className="flex items-baseline justify-between mb-4">
-          <h2 className="font-[family-name:var(--font-playfair)] text-3xl font-bold text-[#05070D]">
+          <h2 className="font-[family-name:var(--font-playfair)] text-3xl font-bold text-text">
             Featured work
           </h2>
-          <Link href="/work" className="text-sm text-[#0A7BFF] hover:underline">
+          <Link href="/work" className="text-sm text-accent hover:underline">
             All case studies →
           </Link>
         </div>
-        <p className="text-[#5A2E12] mb-10 max-w-2xl">
+        <p className="text-muted mb-10 max-w-2xl">
           A selection of projects where I built analytics systems, improved reporting
           workflows, developed AI models, or turned complex data into decisions.
         </p>
@@ -275,30 +275,30 @@ export default function HomePage() {
             <Link
               key={project.slug}
               href={`/work#${project.slug}`}
-              className="group block p-6 rounded-xl border border-[#D8DFEA] bg-white hover:border-[#0A7BFF] card-hover"
+              className="group block p-6 rounded-xl border border-border bg-bg-card hover:border-accent card-hover"
             >
               <div className="flex items-start justify-between gap-2 mb-3">
-                <h3 className="font-[family-name:var(--font-playfair)] text-lg font-bold text-[#05070D] leading-snug">
+                <h3 className="font-[family-name:var(--font-playfair)] text-lg font-bold text-text leading-snug">
                   {project.title}
                 </h3>
-                <span className="shrink-0 text-xs font-medium bg-[#F5F7FA] text-[#0A7BFF] px-2.5 py-1 rounded-full">
+                <span className="shrink-0 text-xs font-medium bg-bg text-accent px-2.5 py-1 rounded-full">
                   {project.impact}
                 </span>
               </div>
-              <p className="text-sm text-[#5A2E12] leading-relaxed mb-4">
+              <p className="text-sm text-muted leading-relaxed mb-4">
                 {project.summary}
               </p>
               <div className="flex flex-wrap gap-1.5 mb-4">
                 {project.tools.map((t) => (
                   <span
                     key={t}
-                    className="text-xs bg-[#F5F7FA] border border-[#D8DFEA] text-[#5A2E12] px-2 py-0.5 rounded"
+                    className="text-xs bg-bg border border-border text-muted px-2 py-0.5 rounded"
                   >
                     {t}
                   </span>
                 ))}
               </div>
-              <span className="text-sm text-[#0A7BFF] font-medium group-hover:underline">
+              <span className="text-sm text-accent font-medium group-hover:underline">
                 Read case study →
               </span>
             </Link>
@@ -307,7 +307,7 @@ export default function HomePage() {
       </section>
 
       {/* Metrics bar */}
-      <section className="bg-[#0A7BFF]">
+      <section className="bg-accent">
         <div className="max-w-5xl mx-auto px-6 py-12">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {metrics.map((m) => (
@@ -322,10 +322,10 @@ export default function HomePage() {
       {/* Projects preview */}
       <section className="max-w-5xl mx-auto px-6 py-16">
         <div className="flex items-baseline justify-between mb-8">
-          <h2 className="font-[family-name:var(--font-playfair)] text-3xl font-bold text-[#05070D]">
+          <h2 className="font-[family-name:var(--font-playfair)] text-3xl font-bold text-text">
             Projects
           </h2>
-          <Link href="/projects" className="text-sm text-[#0A7BFF] hover:underline">
+          <Link href="/projects" className="text-sm text-accent hover:underline">
             See all →
           </Link>
         </div>
@@ -334,7 +334,7 @@ export default function HomePage() {
             <Link
               key={v.title}
               href="/projects"
-              className="group block rounded-xl border border-[#D8DFEA] bg-white overflow-hidden hover:border-[#0A7BFF] card-hover img-zoom"
+              className="group block rounded-xl border border-border bg-bg-card overflow-hidden hover:border-accent card-hover img-zoom"
             >
               <div
                 className="relative h-44 flex items-center justify-center overflow-hidden"
@@ -350,11 +350,11 @@ export default function HomePage() {
                 <div className="absolute inset-0 bg-black/5 transition-colors group-hover:bg-black/0" />
               </div>
               <div className="p-5">
-                <h3 className="font-[family-name:var(--font-playfair)] font-bold text-[#05070D] mb-1">
+                <h3 className="font-[family-name:var(--font-playfair)] font-bold text-text mb-1">
                   {v.title}
                 </h3>
-                <p className="text-xs text-[#5A2E12] mb-2">{v.tools}</p>
-                <p className="text-sm text-[#5A2E12] leading-relaxed">{v.insight}</p>
+                <p className="text-xs text-muted mb-2">{v.tools}</p>
+                <p className="text-sm text-muted leading-relaxed">{v.insight}</p>
               </div>
             </Link>
           ))}
@@ -362,9 +362,9 @@ export default function HomePage() {
       </section>
 
       {/* Experience Snapshot */}
-      <section className="border-t border-[#D8DFEA] bg-white">
+      <section className="border-t border-border bg-bg-card">
         <div className="max-w-5xl mx-auto px-6 py-14">
-          <h2 className="font-[family-name:var(--font-playfair)] text-3xl font-bold text-[#05070D] mb-10">
+          <h2 className="font-[family-name:var(--font-playfair)] text-3xl font-bold text-text mb-10">
             Experience
           </h2>
           <div className="grid lg:grid-cols-2 gap-10">
@@ -373,21 +373,21 @@ export default function HomePage() {
               { heading: "School", items: schoolExperience },
             ].map((group) => (
               <div key={group.heading}>
-                <h3 className="text-xs font-semibold text-[#5A2E12] uppercase tracking-widest mb-4">
+                <h3 className="text-xs font-semibold text-muted uppercase tracking-widest mb-4">
                   {group.heading}
                 </h3>
                 <div className="space-y-0">
                   {group.items.map((item) => (
                     <div
                       key={item.company}
-                      className="flex flex-col gap-1 py-5 border-b border-[#D8DFEA] last:border-0"
+                      className="flex flex-col gap-1 py-5 border-b border-border last:border-0"
                     >
-                      <span className="text-xs text-[#5A2E12]">{item.period}</span>
+                      <span className="text-xs text-muted">{item.period}</span>
                       <div>
-                        <p className="font-medium text-[#05070D] text-sm">{item.role}</p>
-                        <p className="text-sm text-[#0A7BFF]">{item.company}</p>
+                        <p className="font-medium text-text text-sm">{item.role}</p>
+                        <p className="text-sm text-accent">{item.company}</p>
                       </div>
-                      <p className="text-xs text-[#5A2E12] leading-relaxed">{item.note}</p>
+                      <p className="text-xs text-muted leading-relaxed">{item.note}</p>
                     </div>
                   ))}
                 </div>
@@ -399,10 +399,10 @@ export default function HomePage() {
 
       {/* Contact CTA */}
       <section className="max-w-5xl mx-auto px-6 py-20 text-center">
-        <h2 className="font-[family-name:var(--font-playfair)] text-3xl font-bold text-[#05070D] mb-4">
+        <h2 className="font-[family-name:var(--font-playfair)] text-3xl font-bold text-text mb-4">
           Let&apos;s connect
         </h2>
-        <p className="text-[#5A2E12] max-w-xl mx-auto mb-8">
+        <p className="text-muted max-w-xl mx-auto mb-8">
           I&apos;m always interested in thoughtful conversations about analytics systems,
           BI, AI workflows, product measurement, marketing performance, and data
           visualization.
@@ -410,7 +410,7 @@ export default function HomePage() {
         <div className="flex justify-center gap-4">
           <a
             href="mailto:ducminhngo871@gmail.com"
-            className="bg-[#0A7BFF] text-white px-6 py-3 rounded-lg text-sm font-medium hover:bg-[#0646B8] transition-colors"
+            className="bg-accent text-white px-6 py-3 rounded-lg text-sm font-medium hover:bg-accent-dark transition-colors"
           >
             Email Duc
           </a>
@@ -418,7 +418,7 @@ export default function HomePage() {
             href="https://linkedin.com/in/duc-minh-ngo/"
             target="_blank"
             rel="noopener noreferrer"
-            className="border border-[#D8DFEA] text-[#05070D] px-6 py-3 rounded-lg text-sm font-medium hover:border-[#0A7BFF] hover:text-[#0A7BFF] transition-colors"
+            className="border border-border text-text px-6 py-3 rounded-lg text-sm font-medium hover:border-accent hover:text-accent transition-colors"
           >
             LinkedIn
           </a>

@@ -42,8 +42,8 @@ export default function ProjectsList({
               aria-pressed={isActive}
               className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${
                 isActive
-                  ? "bg-[#0A7BFF] text-white border-[#0A7BFF]"
-                  : "border-[#D8DFEA] text-[#5A2E12] bg-white hover:border-[#0A7BFF] hover:text-[#0A7BFF]"
+                  ? "bg-accent text-white border-accent"
+                  : "border-border text-muted bg-bg-card hover:border-accent hover:text-accent"
               }`}
             >
               {tag}
@@ -56,7 +56,7 @@ export default function ProjectsList({
         {filtered.map((v) => (
           <article
             key={v.title}
-            className="flex flex-col md:flex-row rounded-2xl border border-[#D8DFEA] bg-white overflow-hidden hover:border-[#0A7BFF] card-hover group"
+            className="flex flex-col md:flex-row rounded-2xl border border-border bg-bg-card overflow-hidden hover:border-accent card-hover group"
           >
             <div
               className="relative flex min-h-64 items-center justify-center overflow-hidden md:w-80 md:min-h-72 md:shrink-0"
@@ -77,7 +77,7 @@ export default function ProjectsList({
                 <>
                   <div className="absolute inset-0" style={{ backgroundColor: v.color }} />
                   <svg
-                    className="relative text-[#0A7BFF] opacity-25 group-hover:opacity-40 transition-opacity"
+                    className="relative text-accent opacity-25 group-hover:opacity-40 transition-opacity"
                     width="56"
                     height="56"
                     viewBox="0 0 56 56"
@@ -91,23 +91,23 @@ export default function ProjectsList({
                   </svg>
                 </>
               )}
-              <span className="absolute top-3 left-3 text-xs text-[#5A2E12] bg-white/90 px-2 py-0.5 rounded z-10">
+              <span className="absolute top-3 left-3 text-xs text-muted bg-bg-card/90 px-2 py-0.5 rounded z-10">
                 {v.date}
               </span>
             </div>
 
             <div className="flex flex-1 flex-col justify-center p-6 md:p-8">
-              <h2 className="font-[family-name:var(--font-playfair)] text-2xl font-bold text-[#05070D] mb-2 leading-snug">
+              <h2 className="font-[family-name:var(--font-playfair)] text-2xl font-bold text-text mb-2 leading-snug">
                 {v.title}
               </h2>
-              <p className="text-sm font-medium text-[#0A7BFF] mb-4">{v.summary}</p>
-              <p className="text-base text-[#5A2E12] leading-relaxed mb-5">{v.insight}</p>
+              <p className="text-sm font-medium text-accent mb-4">{v.summary}</p>
+              <p className="text-base text-muted leading-relaxed mb-5">{v.insight}</p>
 
               <div className="flex flex-wrap gap-1.5 mb-4">
                 {v.tools.map((t) => (
                   <span
                     key={t}
-                    className="text-xs bg-[#F5F7FA] border border-[#D8DFEA] text-[#5A2E12] px-2 py-0.5 rounded"
+                    className="text-xs bg-bg border border-border text-muted px-2 py-0.5 rounded"
                   >
                     {t}
                   </span>
@@ -119,7 +119,7 @@ export default function ProjectsList({
                   href={v.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm text-[#0A7BFF] font-medium hover:underline link-underline"
+                  className="text-sm text-accent font-medium hover:underline link-underline"
                 >
                   View project →
                 </a>
@@ -129,7 +129,7 @@ export default function ProjectsList({
         ))}
 
         {filtered.length === 0 && (
-          <p className="text-sm text-[#5A2E12] text-center py-12">
+          <p className="text-sm text-muted text-center py-12">
             No projects under this tag yet. Try another filter.
           </p>
         )}

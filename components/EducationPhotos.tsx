@@ -38,7 +38,7 @@ export default function EducationPhotos({
           <button
             key={photo.src}
             onClick={() => setLightbox(photo)}
-            className="group text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A7BFF] rounded-lg"
+            className="group text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg"
           >
             <div className="relative aspect-[3/4] rounded-lg overflow-hidden shadow-sm">
               <Image
@@ -52,7 +52,7 @@ export default function EducationPhotos({
                 <p className="text-white text-[10px] text-center font-medium">Click to enlarge</p>
               </div>
             </div>
-            <p className="text-xs text-[#5A2E12] text-center mt-2 leading-snug px-1">{photo.caption}</p>
+            <p className="text-xs text-muted text-center mt-2 leading-snug px-1">{photo.caption}</p>
           </button>
         ))}
       </div>

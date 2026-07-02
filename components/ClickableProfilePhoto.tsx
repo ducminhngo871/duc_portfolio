@@ -31,7 +31,7 @@ export default function ClickableProfilePhoto({
         type="button"
         onClick={() => setOpen(true)}
         aria-label={`View full photo of ${alt}`}
-        className="group relative w-48 h-48 md:w-56 md:h-56 rounded-2xl overflow-hidden shadow-lg ring-4 ring-white shrink-0 img-zoom focus:outline-none focus-visible:ring-4 focus-visible:ring-[#0A7BFF]"
+        className="group relative w-48 h-48 md:w-56 md:h-56 rounded-2xl overflow-hidden shadow-lg ring-4 ring-white shrink-0 img-zoom focus:outline-none focus-visible:ring-4 focus-visible:ring-accent"
       >
         <Image
           src={src}

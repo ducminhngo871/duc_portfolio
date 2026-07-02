@@ -11,7 +11,7 @@ export default function FlipPortraitToggle() {
       <button
         type="button"
         onClick={() => setIsDataMode((current) => !current)}
-        className="group block w-full cursor-pointer rounded-[2rem] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#0A7BFF]/40"
+        className="group block w-full cursor-pointer rounded-[2rem] focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/40"
         aria-label={isDataMode ? "Show classic portrait" : "Show data mode portrait"}
       >
         <div style={{ perspective: "1600px" }}>
@@ -22,7 +22,7 @@ export default function FlipPortraitToggle() {
             style={{ transformStyle: "preserve-3d" }}
           >
             <div
-              className="absolute inset-0 overflow-hidden rounded-[2rem] bg-[#F5F7FA] shadow-2xl ring-1 ring-white/60"
+              className="absolute inset-0 overflow-hidden rounded-[2rem] bg-bg shadow-2xl ring-1 ring-white/60"
               style={{ backfaceVisibility: "hidden" }}
             >
               <Image
@@ -33,7 +33,7 @@ export default function FlipPortraitToggle() {
                 className="object-cover transition duration-500 group-hover:scale-[1.02]"
                 sizes="(min-width: 1024px) 520px, 90vw"
               />
-              <div className="absolute left-5 top-5 rounded-full bg-white/90 px-4 py-2 text-sm font-bold text-[#05070D] shadow-lg backdrop-blur-md">
+              <div className="absolute left-5 top-5 rounded-full bg-bg-card/90 px-4 py-2 text-sm font-bold text-text shadow-lg backdrop-blur-md">
                 Classic
               </div>
             </div>
@@ -50,7 +50,7 @@ export default function FlipPortraitToggle() {
                 className="object-cover transition duration-500 group-hover:scale-[1.02]"
                 sizes="(min-width: 1024px) 520px, 90vw"
               />
-              <div className="absolute left-5 top-5 rounded-full bg-[#0A7BFF]/90 px-4 py-2 text-sm font-bold text-white shadow-lg backdrop-blur-md">
+              <div className="absolute left-5 top-5 rounded-full bg-accent/90 px-4 py-2 text-sm font-bold text-white shadow-lg backdrop-blur-md">
                 Data Mode
               </div>
             </div>
@@ -65,8 +65,8 @@ export default function FlipPortraitToggle() {
           aria-pressed={!isDataMode}
           className={`rounded-full px-5 py-2.5 text-sm font-bold transition ${
             !isDataMode
-              ? "bg-[#05070D] text-white shadow-lg shadow-black/20"
-              : "bg-white text-[#5A2E12] shadow hover:text-[#05070D]"
+              ? "bg-text text-bg shadow-lg shadow-black/20"
+              : "bg-bg-card text-muted border border-border shadow hover:text-text"
           }`}
         >
           Classic
@@ -78,8 +78,8 @@ export default function FlipPortraitToggle() {
           aria-pressed={isDataMode}
           className={`rounded-full px-5 py-2.5 text-sm font-bold transition ${
             isDataMode
-              ? "bg-[#0A7BFF] text-white shadow-lg shadow-[#0A7BFF]/30"
-              : "bg-white text-[#5A2E12] shadow hover:text-[#05070D]"
+              ? "bg-accent text-white shadow-lg shadow-accent/30"
+              : "bg-bg-card text-muted border border-border shadow hover:text-text"
           }`}
         >
           Data Mode

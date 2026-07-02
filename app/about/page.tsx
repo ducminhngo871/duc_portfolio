@@ -67,11 +67,11 @@ export default function AboutPage() {
           <FlipPortraitToggle />
         </div>
         <div>
-          <h1 className="font-[family-name:var(--font-playfair)] text-4xl md:text-5xl font-bold text-[#05070D] mb-3">
+          <h1 className="font-[family-name:var(--font-playfair)] text-4xl md:text-5xl font-bold text-text mb-3">
             About
           </h1>
-          <p className="text-lg text-[#0A7BFF] font-medium mb-2">Duc (Daniel) Ngo</p>
-          <p className="text-[#5A2E12] text-base leading-relaxed max-w-xl">
+          <p className="text-lg text-accent font-medium mb-2">Duc (Daniel) Ngo</p>
+          <p className="text-muted text-base leading-relaxed max-w-xl">
             Senior Data / Business Intelligence Analyst at TORILAB · Hanoi, Vietnam.
             Connecting analytics, BI, and AI to help teams make better decisions.
           </p>
@@ -80,7 +80,7 @@ export default function AboutPage() {
               href="https://stillhereduc.substack.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm text-[#5A2E12] border border-[#D8DFEA] px-3 py-1.5 rounded-full hover:border-[#0A7BFF] hover:text-[#0A7BFF] transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm text-muted border border-border px-3 py-1.5 rounded-full hover:border-accent hover:text-accent transition-colors"
             >
               ✍️ Substack
             </a>
@@ -88,7 +88,7 @@ export default function AboutPage() {
               href="https://www.youtube.com/@ducducngo98977"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm text-[#5A2E12] border border-[#D8DFEA] px-3 py-1.5 rounded-full hover:border-[#0A7BFF] hover:text-[#0A7BFF] transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm text-muted border border-border px-3 py-1.5 rounded-full hover:border-accent hover:text-accent transition-colors"
             >
               🎹 YouTube (Piano)
             </a>
@@ -96,7 +96,7 @@ export default function AboutPage() {
               href="https://linkedin.com/in/duc-minh-ngo/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm text-[#5A2E12] border border-[#D8DFEA] px-3 py-1.5 rounded-full hover:border-[#0A7BFF] hover:text-[#0A7BFF] transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm text-muted border border-border px-3 py-1.5 rounded-full hover:border-accent hover:text-accent transition-colors"
             >
               💼 LinkedIn
             </a>
@@ -107,7 +107,7 @@ export default function AboutPage() {
       <div className="grid md:grid-cols-3 gap-12">
         {/* Main content */}
         <div className="md:col-span-2">
-          <div className="prose prose-slate max-w-none space-y-5 text-[#05070D] text-base leading-relaxed">
+          <div className="prose prose-slate max-w-none space-y-5 text-text text-base leading-relaxed">
             <p>
               I&apos;m Duc, though I also go by Daniel. I&apos;m a data and BI analyst
               who enjoys turning messy business questions into systems that people can
@@ -141,7 +141,7 @@ export default function AboutPage() {
                 href="https://www.youtube.com/@ducducngo98977"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#0A7BFF] hover:underline"
+                className="text-accent hover:underline"
               >
                 YouTube
               </a>
@@ -151,7 +151,7 @@ export default function AboutPage() {
 
           {/* What I care about */}
           <section className="mt-12">
-            <h2 className="font-[family-name:var(--font-playfair)] text-2xl font-bold text-[#05070D] mb-5">
+            <h2 className="font-[family-name:var(--font-playfair)] text-2xl font-bold text-text mb-5">
               What I care about
             </h2>
             <div className="grid sm:grid-cols-2 gap-4">
@@ -175,10 +175,10 @@ export default function AboutPage() {
               ].map((item) => (
                 <div
                   key={item.title}
-                  className="p-5 rounded-xl border border-[#D8DFEA] bg-white card-hover"
+                  className="p-5 rounded-xl border border-border bg-bg-card card-hover"
                 >
-                  <h3 className="font-semibold text-[#05070D] text-sm mb-2">{item.title}</h3>
-                  <p className="text-sm text-[#5A2E12] leading-relaxed">{item.desc}</p>
+                  <h3 className="font-semibold text-text text-sm mb-2">{item.title}</h3>
+                  <p className="text-sm text-muted leading-relaxed">{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -186,19 +186,19 @@ export default function AboutPage() {
 
           {/* Education with graduation photos */}
           <section className="mt-12">
-            <h2 className="font-[family-name:var(--font-playfair)] text-2xl font-bold text-[#05070D] mb-5">
+            <h2 className="font-[family-name:var(--font-playfair)] text-2xl font-bold text-text mb-5">
               Education
             </h2>
             <div className="space-y-6">
-              <div className="border border-[#D8DFEA] rounded-xl bg-white p-6">
-                <p className="font-semibold text-[#05070D]">Macalester College</p>
-                <p className="text-[#0A7BFF] text-sm">
+              <div className="border border-border rounded-xl bg-bg-card p-6">
+                <p className="font-semibold text-text">Macalester College</p>
+                <p className="text-accent text-sm">
                   Data Science Major, Computer Science Minor
                 </p>
-                <p className="text-xs text-[#5A2E12] mt-1">
+                <p className="text-xs text-muted mt-1">
                   Saint Paul, Minnesota · August 2018 – May 2022
                 </p>
-                <ul className="mt-4 space-y-1 text-sm text-[#5A2E12]">
+                <ul className="mt-4 space-y-1 text-sm text-muted">
                   <li>GPA: 3.9 / 4.0</li>
                   <li>Best In-Show & Best Insight, 2022 DataFest Competition</li>
                   <li>#1, May 2021 Kaggle Tabular Playground</li>
@@ -230,12 +230,12 @@ export default function AboutPage() {
                 />
               </div>
 
-              <div className="border border-[#D8DFEA] rounded-xl bg-white p-6">
-                <p className="font-semibold text-[#05070D]">
+              <div className="border border-border rounded-xl bg-bg-card p-6">
+                <p className="font-semibold text-text">
                   Hanoi-Amsterdam High School for the Gifted
                 </p>
-                <p className="text-[#0A7BFF] text-sm">Mathematics Specialized Class</p>
-                <p className="text-xs text-[#5A2E12] mt-1">
+                <p className="text-accent text-sm">Mathematics Specialized Class</p>
+                <p className="text-xs text-muted mt-1">
                   Hanoi, Vietnam · August 2011 – May 2018
                 </p>
 
@@ -255,13 +255,13 @@ export default function AboutPage() {
 
           {/* Piano / outside life */}
           <section className="mt-12">
-            <h2 className="font-[family-name:var(--font-playfair)] text-2xl font-bold text-[#05070D] mb-5">
+            <h2 className="font-[family-name:var(--font-playfair)] text-2xl font-bold text-text mb-5">
               Outside of analytics
             </h2>
             <ul className="space-y-2 mb-8">
               {interests.map((i) => (
-                <li key={i} className="flex items-start gap-2 text-sm text-[#05070D]">
-                  <span className="text-[#0A7BFF] mt-0.5">→</span>
+                <li key={i} className="flex items-start gap-2 text-sm text-text">
+                  <span className="text-accent mt-0.5">→</span>
                   {i}
                 </li>
               ))}
@@ -292,17 +292,17 @@ export default function AboutPage() {
 
           {/* Contact */}
           <section className="mt-12">
-            <h2 className="font-[family-name:var(--font-playfair)] text-2xl font-bold text-[#05070D] mb-5">
+            <h2 className="font-[family-name:var(--font-playfair)] text-2xl font-bold text-text mb-5">
               Get in touch
             </h2>
-            <p className="text-[#5A2E12] text-sm leading-relaxed mb-5">
+            <p className="text-muted text-sm leading-relaxed mb-5">
               I&apos;m open to thoughtful conversations about data, analytics, and interesting
               problems. The best way to reach me is by email.
             </p>
             <div className="flex flex-wrap gap-3">
               <a
                 href="mailto:ducminhngo871@gmail.com"
-                className="bg-[#0A7BFF] text-white px-5 py-2.5 rounded-lg text-sm font-medium btn-press"
+                className="bg-accent text-white px-5 py-2.5 rounded-lg text-sm font-medium btn-press"
               >
                 Email me
               </a>
@@ -310,7 +310,7 @@ export default function AboutPage() {
                 href="https://linkedin.com/in/duc-minh-ngo/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border border-[#D8DFEA] text-[#05070D] px-5 py-2.5 rounded-lg text-sm font-medium hover:border-[#0A7BFF] hover:text-[#0A7BFF] transition-colors"
+                className="border border-border text-text px-5 py-2.5 rounded-lg text-sm font-medium hover:border-accent hover:text-accent transition-colors"
               >
                 LinkedIn
               </a>
@@ -318,7 +318,7 @@ export default function AboutPage() {
                 href="https://github.com/ducminhngo871"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border border-[#D8DFEA] text-[#05070D] px-5 py-2.5 rounded-lg text-sm font-medium hover:border-[#0A7BFF] hover:text-[#0A7BFF] transition-colors"
+                className="border border-border text-text px-5 py-2.5 rounded-lg text-sm font-medium hover:border-accent hover:text-accent transition-colors"
               >
                 GitHub
               </a>
@@ -326,7 +326,7 @@ export default function AboutPage() {
                 href="https://stillhereduc.substack.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border border-[#D8DFEA] text-[#05070D] px-5 py-2.5 rounded-lg text-sm font-medium hover:border-[#0A7BFF] hover:text-[#0A7BFF] transition-colors"
+                className="border border-border text-text px-5 py-2.5 rounded-lg text-sm font-medium hover:border-accent hover:text-accent transition-colors"
               >
                 Substack
               </a>
@@ -337,20 +337,20 @@ export default function AboutPage() {
         {/* Sidebar: Skills */}
         <aside className="space-y-6">
           <div>
-            <h2 className="font-[family-name:var(--font-playfair)] text-xl font-bold text-[#05070D] mb-5">
+            <h2 className="font-[family-name:var(--font-playfair)] text-xl font-bold text-text mb-5">
               Skills
             </h2>
             <div className="space-y-5">
               {skillGroups.map((group) => (
                 <div key={group.category}>
-                  <p className="text-xs font-semibold text-[#5A2E12] uppercase tracking-wide mb-2">
+                  <p className="text-xs font-semibold text-muted uppercase tracking-wide mb-2">
                     {group.category}
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {group.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="text-xs bg-[#F5F7FA] border border-[#D8DFEA] text-[#05070D] px-2 py-1 rounded hover:border-[#0A7BFF] hover:text-[#0A7BFF] transition-colors cursor-default"
+                        className="text-xs bg-bg border border-border text-text px-2 py-1 rounded hover:border-accent hover:text-accent transition-colors cursor-default"
                       >
                         {skill}
                       </span>
@@ -362,11 +362,11 @@ export default function AboutPage() {
           </div>
 
           {/* Certifications */}
-          <div className="mt-6 pt-6 border-t border-[#D8DFEA]">
-            <p className="text-xs font-semibold text-[#5A2E12] uppercase tracking-wide mb-3">
+          <div className="mt-6 pt-6 border-t border-border">
+            <p className="text-xs font-semibold text-muted uppercase tracking-wide mb-3">
               Certifications
             </p>
-            <ul className="space-y-2 text-sm text-[#05070D]">
+            <ul className="space-y-2 text-sm text-text">
               <li>Google Professional Data Analytics</li>
               <li>Machine Learning with Python</li>
               <li>Analyze Data with SQL</li>
@@ -374,8 +374,8 @@ export default function AboutPage() {
           </div>
 
           {/* Quick nav */}
-          <div className="mt-6 pt-6 border-t border-[#D8DFEA]">
-            <p className="text-xs font-semibold text-[#5A2E12] uppercase tracking-wide mb-3">
+          <div className="mt-6 pt-6 border-t border-border">
+            <p className="text-xs font-semibold text-muted uppercase tracking-wide mb-3">
               Explore the site
             </p>
             <ul className="space-y-2">
@@ -388,7 +388,7 @@ export default function AboutPage() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-[#0A7BFF] hover:underline link-underline"
+                    className="text-sm text-accent hover:underline link-underline"
                   >
                     {link.label} →
                   </Link>
@@ -398,8 +398,8 @@ export default function AboutPage() {
           </div>
 
           {/* Social links */}
-          <div className="mt-6 pt-6 border-t border-[#D8DFEA]">
-            <p className="text-xs font-semibold text-[#5A2E12] uppercase tracking-wide mb-3">
+          <div className="mt-6 pt-6 border-t border-border">
+            <p className="text-xs font-semibold text-muted uppercase tracking-wide mb-3">
               Find me online
             </p>
             <ul className="space-y-2">
@@ -414,7 +414,7 @@ export default function AboutPage() {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm text-[#5A2E12] hover:text-[#0A7BFF] transition-colors link-underline"
+                    className="text-sm text-muted hover:text-accent transition-colors link-underline"
                   >
                     {link.label} →
                   </a>

@@ -25,22 +25,22 @@ export default function WritingPage() {
     .slice(4);
 
   return (
-    <div className="bg-white">
-      <nav className="border-b border-[#E5E7EB]" aria-label="Writing navigation">
-        <div className="mx-auto flex h-14 w-fit items-center gap-9 px-6 text-base font-semibold text-[#05070D]">
-          <Link href="/writing" className="relative flex h-full items-center text-[#05070D]">
+    <div className="bg-bg-card">
+      <nav className="border-b border-border" aria-label="Writing navigation">
+        <div className="mx-auto flex h-14 w-fit items-center gap-9 px-6 text-base font-semibold text-text">
+          <Link href="/writing" className="relative flex h-full items-center text-text">
             Home
-            <span className="absolute inset-x-0 bottom-0 h-1 bg-[#05070D]" />
+            <span className="absolute inset-x-0 bottom-0 h-1 bg-text" />
           </Link>
           <a
             href="https://stillhereduc.substack.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-[#05070D]"
+            className="hover:text-text"
           >
             Notes
           </a>
-          <Link href="/about" className="hover:text-[#05070D]">
+          <Link href="/about" className="hover:text-text">
             About
           </Link>
         </div>
@@ -49,21 +49,21 @@ export default function WritingPage() {
       <div className="mx-auto max-w-7xl px-6 py-10">
         <div className="mb-10 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wide text-[#0A7BFF]">
+            <p className="text-sm font-semibold uppercase tracking-wide text-accent">
               Still Here, Duc
             </p>
-            <h1 className="font-[family-name:var(--font-playfair)] text-4xl font-bold text-[#05070D] md:text-5xl">
+            <h1 className="font-[family-name:var(--font-playfair)] text-4xl font-bold text-text md:text-5xl">
               Writing
             </h1>
           </div>
-          <p className="max-w-xl text-sm leading-relaxed text-[#5A2E12] md:text-right">
+          <p className="max-w-xl text-sm leading-relaxed text-muted md:text-right">
             A local archive of essays from my Substack. Every article can be read here
             even if I later move platforms.
           </p>
         </div>
 
         <section className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(420px,1.55fr)_minmax(0,0.8fr)] lg:gap-0">
-          <div className="space-y-10 lg:border-r lg:border-[#E5E7EB] lg:pr-8">
+          <div className="space-y-10 lg:border-r lg:border-border lg:pr-8">
             {sidePosts.slice(0, 2).map((post) => (
               <PostCard key={post.slug} post={post} size="compact" />
             ))}
@@ -71,7 +71,7 @@ export default function WritingPage() {
 
           <div className="lg:px-10">
             <Link href={`/writing/${featured.slug}`} className="group block text-center">
-              <div className="relative mb-10 aspect-[16/10] overflow-hidden rounded-sm bg-[#F5F7FA]">
+              <div className="relative mb-10 aspect-[16/10] overflow-hidden rounded-sm bg-bg">
                 {featured.image && (
                   <Image
                     src={featured.image}
@@ -83,16 +83,16 @@ export default function WritingPage() {
                   />
                 )}
               </div>
-              <h2 className="mx-auto max-w-2xl font-[family-name:var(--font-playfair)] text-4xl font-bold leading-tight text-[#05070D] md:text-5xl">
+              <h2 className="mx-auto max-w-2xl font-[family-name:var(--font-playfair)] text-4xl font-bold leading-tight text-text md:text-5xl">
                 {featured.title}
               </h2>
-              <p className="mx-auto mt-5 max-w-xl text-xl leading-relaxed text-[#05070D]">
+              <p className="mx-auto mt-5 max-w-xl text-xl leading-relaxed text-text">
                 {featured.description}
               </p>
-              <p className="mt-5 text-sm font-semibold uppercase tracking-wide text-[#8A8A8A]">
+              <p className="mt-5 text-sm font-semibold uppercase tracking-wide text-muted-2">
                 {formatPostDate(featured.date)} · {featured.author}
               </p>
-              <div className="mt-5 flex items-center justify-center gap-5 text-sm text-[#8A8A8A]">
+              <div className="mt-5 flex items-center justify-center gap-5 text-sm text-muted-2">
                 <span className="text-[#EF4444]">♥ 32</span>
                 <span>○ 16</span>
                 <span>{getReadingTime(featured.contentHtml)}</span>
@@ -100,7 +100,7 @@ export default function WritingPage() {
             </Link>
           </div>
 
-          <div className="space-y-10 lg:border-l lg:border-[#E5E7EB] lg:pl-8">
+          <div className="space-y-10 lg:border-l lg:border-border lg:pl-8">
             {sidePosts.slice(2, 4).map((post) => (
               <PostCard key={post.slug} post={post} size="compact" />
             ))}
@@ -108,7 +108,7 @@ export default function WritingPage() {
         </section>
 
         <section className="mt-20">
-          <h2 className="mb-9 text-4xl font-bold tracking-tight text-[#05070D]">
+          <h2 className="mb-9 text-4xl font-bold tracking-tight text-text">
             Recent posts
           </h2>
           <div className="grid gap-x-10 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
@@ -128,7 +128,7 @@ function PostCard({ post, size }: { post: Post; size: "compact" | "grid" }) {
   return (
     <Link href={`/writing/${post.slug}`} className="group block">
       <div
-        className={`relative mb-5 overflow-hidden rounded-sm bg-[#F5F7FA] ${
+        className={`relative mb-5 overflow-hidden rounded-sm bg-bg ${
           size === "compact" ? "aspect-[3/2]" : "aspect-[16/10]"
         }`}
       >
@@ -143,16 +143,16 @@ function PostCard({ post, size }: { post: Post; size: "compact" | "grid" }) {
         )}
       </div>
       <h3
-        className={`font-[family-name:var(--font-playfair)] font-bold leading-tight text-[#05070D] ${
+        className={`font-[family-name:var(--font-playfair)] font-bold leading-tight text-text ${
           size === "compact" ? "text-2xl" : "text-3xl"
         }`}
       >
         {post.title}
       </h3>
-      <p className="mt-3 text-base leading-relaxed text-[#05070D]">
+      <p className="mt-3 text-base leading-relaxed text-text">
         {getPreviewText(post.description, size === "compact" ? 72 : 86)}
       </p>
-      <p className="mt-3 text-sm font-semibold uppercase tracking-wide text-[#8A8A8A]">
+      <p className="mt-3 text-sm font-semibold uppercase tracking-wide text-muted-2">
         {formatPostDate(post.date)} · {post.author}
       </p>
     </Link>

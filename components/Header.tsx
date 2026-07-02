@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const navLinks = [
   { href: "/work", label: "Portfolio" },
@@ -17,13 +19,24 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-[#F5F7FA]/90 backdrop-blur border-b border-[#D8DFEA]">
+    <header className="sticky top-0 z-50 bg-bg/90 backdrop-blur border-b border-border">
       <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
         <Link
           href="/"
-          className="font-semibold text-[#05070D] text-sm tracking-tight hover:text-[#0A7BFF] transition-colors"
+          className="group flex items-center gap-2.5 text-text hover:text-accent transition-colors"
+          aria-label="Duc (Daniel) Ngo — home"
         >
-          Duc (Daniel) Ngo
+          <Image
+            src="/images/logo.svg"
+            alt=""
+            width={32}
+            height={32}
+            className="rounded-lg shadow-sm transition-transform group-hover:scale-105"
+            priority
+          />
+          <span className="font-semibold text-sm tracking-tight">
+            Duc (Daniel) Ngo
+          </span>
         </Link>
 
         {/* Desktop nav */}
@@ -34,8 +47,8 @@ export default function Header() {
               href={link.href}
               className={`text-sm transition-colors ${
                 pathname === link.href
-                  ? "text-[#0A7BFF] font-medium"
-                  : "text-[#5A2E12] hover:text-[#05070D]"
+                  ? "text-accent font-medium"
+                  : "text-muted hover:text-text"
               }`}
             >
               {link.label}
@@ -43,15 +56,18 @@ export default function Header() {
           ))}
           <a
             href="mailto:ducminhngo871@gmail.com"
-            className="text-sm bg-[#0A7BFF] text-white px-4 py-1.5 rounded-full hover:bg-[#0646B8] transition-colors"
+            className="text-sm bg-accent text-white px-4 py-1.5 rounded-full hover:bg-accent-dark transition-colors"
           >
             Contact
           </a>
+          <ThemeToggle />
         </nav>
 
-        {/* Mobile hamburger */}
+        {/* Mobile controls */}
+        <div className="flex items-center gap-1 md:hidden">
+        <ThemeToggle />
         <button
-          className="md:hidden p-2 text-[#5A2E12] hover:text-[#05070D] transition-colors"
+          className="p-2 text-muted hover:text-text transition-colors"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
@@ -66,11 +82,12 @@ export default function Header() {
             </svg>
           )}
         </button>
+        </div>
       </div>
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="md:hidden border-t border-[#D8DFEA] bg-[#F5F7FA]">
+        <div className="md:hidden border-t border-border bg-bg">
           <nav className="max-w-5xl mx-auto px-6 py-4 flex flex-col gap-3" aria-label="Mobile navigation">
             {navLinks.map((link) => (
               <Link
@@ -79,8 +96,8 @@ export default function Header() {
                 onClick={() => setMenuOpen(false)}
                 className={`text-sm py-1 transition-colors ${
                   pathname === link.href
-                    ? "text-[#0A7BFF] font-medium"
-                    : "text-[#5A2E12] hover:text-[#05070D]"
+                    ? "text-accent font-medium"
+                    : "text-muted hover:text-text"
                 }`}
               >
                 {link.label}
@@ -88,7 +105,7 @@ export default function Header() {
             ))}
             <a
               href="mailto:ducminhngo871@gmail.com"
-              className="text-sm text-[#0A7BFF] font-medium py-1"
+              className="text-sm text-accent font-medium py-1"
             >
               Contact
             </a>

@@ -79,10 +79,10 @@ export default function ResumePage() {
       {/* Page header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
         <div>
-          <h1 className="font-[family-name:var(--font-playfair)] text-4xl md:text-5xl font-bold text-[#05070D] mb-2">
+          <h1 className="font-[family-name:var(--font-playfair)] text-4xl md:text-5xl font-bold text-text mb-2">
             Resume
           </h1>
-          <p className="text-[#5A2E12]">
+          <p className="text-muted">
             Senior Data / Business Intelligence Analyst
           </p>
         </div>
@@ -91,7 +91,7 @@ export default function ResumePage() {
             href={RESUME_DOWNLOAD_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-[#0A7BFF] text-white px-6 py-3 rounded-lg text-sm font-medium hover:bg-[#0646B8] transition-colors"
+            className="inline-flex items-center gap-2 bg-accent text-white px-6 py-3 rounded-lg text-sm font-medium hover:bg-accent-dark transition-colors"
           >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M8 1v9M5 7l3 3 3-3M2 12v1a1 1 0 001 1h10a1 1 0 001-1v-1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -102,7 +102,7 @@ export default function ResumePage() {
             href={RESUME_VIEW_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center text-sm text-[#0A7BFF] hover:underline"
+            className="inline-flex items-center text-sm text-accent hover:underline"
           >
             Preview on Drive →
           </a>
@@ -114,7 +114,7 @@ export default function ResumePage() {
         <div className="md:col-span-2 space-y-12">
           {/* Experience */}
           <section>
-            <h2 className="text-xs font-semibold text-[#5A2E12] uppercase tracking-widest mb-6 pb-2 border-b border-[#D8DFEA]">
+            <h2 className="text-xs font-semibold text-muted uppercase tracking-widest mb-6 pb-2 border-b border-border">
               Work Experience
             </h2>
             <div className="space-y-10">
@@ -122,18 +122,18 @@ export default function ResumePage() {
                 <div key={job.company}>
                   <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-1 mb-3">
                     <div>
-                      <p className="font-semibold text-[#05070D]">{job.role}</p>
-                      <p className="text-[#0A7BFF] text-sm font-medium">{job.company}</p>
-                      <p className="text-xs text-[#5A2E12]">{job.location}</p>
+                      <p className="font-semibold text-text">{job.role}</p>
+                      <p className="text-accent text-sm font-medium">{job.company}</p>
+                      <p className="text-xs text-muted">{job.location}</p>
                     </div>
-                    <span className="text-xs text-[#5A2E12] shrink-0 md:text-right">
+                    <span className="text-xs text-muted shrink-0 md:text-right">
                       {job.period}
                     </span>
                   </div>
                   <ul className="space-y-2">
                     {job.bullets.map((b, i) => (
-                      <li key={i} className="flex items-start gap-2 text-sm text-[#05070D] leading-relaxed">
-                        <span className="text-[#0A7BFF] mt-1 shrink-0">·</span>
+                      <li key={i} className="flex items-start gap-2 text-sm text-text leading-relaxed">
+                        <span className="text-accent mt-1 shrink-0">·</span>
                         {b}
                       </li>
                     ))}
@@ -145,20 +145,20 @@ export default function ResumePage() {
 
           {/* Projects */}
           <section>
-            <h2 className="text-xs font-semibold text-[#5A2E12] uppercase tracking-widest mb-6 pb-2 border-b border-[#D8DFEA]">
+            <h2 className="text-xs font-semibold text-muted uppercase tracking-widest mb-6 pb-2 border-b border-border">
               Projects
             </h2>
             <div className="space-y-8">
               {projects.map((proj) => (
                 <div key={proj.title}>
                   <div className="flex items-baseline gap-2 mb-2">
-                    <p className="font-semibold text-[#05070D]">{proj.title}</p>
-                    <span className="text-xs text-[#5A2E12]">{proj.team}</span>
+                    <p className="font-semibold text-text">{proj.title}</p>
+                    <span className="text-xs text-muted">{proj.team}</span>
                   </div>
                   <ul className="space-y-2">
                     {proj.bullets.map((b, i) => (
-                      <li key={i} className="flex items-start gap-2 text-sm text-[#05070D] leading-relaxed">
-                        <span className="text-[#0A7BFF] mt-1 shrink-0">·</span>
+                      <li key={i} className="flex items-start gap-2 text-sm text-text leading-relaxed">
+                        <span className="text-accent mt-1 shrink-0">·</span>
                         {b}
                       </li>
                     ))}
@@ -173,35 +173,35 @@ export default function ResumePage() {
         <aside className="space-y-8">
           {/* Contact */}
           <div>
-            <h2 className="text-xs font-semibold text-[#5A2E12] uppercase tracking-widest mb-4 pb-2 border-b border-[#D8DFEA]">
+            <h2 className="text-xs font-semibold text-muted uppercase tracking-widest mb-4 pb-2 border-b border-border">
               Contact
             </h2>
-            <ul className="space-y-2 text-sm text-[#05070D]">
+            <ul className="space-y-2 text-sm text-text">
               <li>
-                <a href="mailto:ducminhngo871@gmail.com" className="hover:text-[#0A7BFF] transition-colors">
+                <a href="mailto:ducminhngo871@gmail.com" className="hover:text-accent transition-colors">
                   ducminhngo871@gmail.com
                 </a>
               </li>
               <li>
-                <a href="https://linkedin.com/in/duc-minh-ngo/" target="_blank" rel="noopener noreferrer" className="hover:text-[#0A7BFF] transition-colors">
+                <a href="https://linkedin.com/in/duc-minh-ngo/" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">
                   linkedin.com/in/duc-minh-ngo
                 </a>
               </li>
               <li>
-                <span className="text-[#5A2E12]">(+84) 812-458-898</span>
+                <span className="text-muted">(+84) 812-458-898</span>
               </li>
             </ul>
           </div>
 
           {/* Education */}
           <div>
-            <h2 className="text-xs font-semibold text-[#5A2E12] uppercase tracking-widest mb-4 pb-2 border-b border-[#D8DFEA]">
+            <h2 className="text-xs font-semibold text-muted uppercase tracking-widest mb-4 pb-2 border-b border-border">
               Education
             </h2>
-            <p className="font-semibold text-[#05070D] text-sm">Macalester College</p>
-            <p className="text-xs text-[#0A7BFF]">Data Science, CS Minor</p>
-            <p className="text-xs text-[#5A2E12]">2018 – 2022 · GPA 3.9</p>
-            <ul className="mt-3 space-y-1 text-xs text-[#5A2E12]">
+            <p className="font-semibold text-text text-sm">Macalester College</p>
+            <p className="text-xs text-accent">Data Science, CS Minor</p>
+            <p className="text-xs text-muted">2018 – 2022 · GPA 3.9</p>
+            <ul className="mt-3 space-y-1 text-xs text-muted">
               <li>Best In-Show & Best Insight, 2022 DataFest</li>
               <li>#1 May 2021 Kaggle Tabular Playground</li>
             </ul>
@@ -209,22 +209,22 @@ export default function ResumePage() {
 
           {/* Skills */}
           <div>
-            <h2 className="text-xs font-semibold text-[#5A2E12] uppercase tracking-widest mb-4 pb-2 border-b border-[#D8DFEA]">
+            <h2 className="text-xs font-semibold text-muted uppercase tracking-widest mb-4 pb-2 border-b border-border">
               Skills
             </h2>
             <div className="space-y-4">
               {Object.entries(skills).map(([label, value]) => (
                 <div key={label}>
-                  <p className="text-xs font-medium text-[#5A2E12] mb-1">{label}</p>
-                  <p className="text-xs text-[#05070D] leading-relaxed">{value}</p>
+                  <p className="text-xs font-medium text-muted mb-1">{label}</p>
+                  <p className="text-xs text-text leading-relaxed">{value}</p>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Download CTA again */}
-          <div className="p-5 rounded-xl bg-[#F5F7FA] border border-[#0A7BFF]/20">
-            <p className="text-sm text-[#0A7BFF] font-medium mb-3">
+          <div className="p-5 rounded-xl bg-bg border border-accent/20">
+            <p className="text-sm text-accent font-medium mb-3">
               Want the full PDF?
             </p>
             <div className="flex flex-col gap-2">
@@ -232,7 +232,7 @@ export default function ResumePage() {
                 href={RESUME_DOWNLOAD_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 text-sm bg-[#0A7BFF] text-white px-4 py-2 rounded-lg hover:bg-[#0646B8] transition-colors"
+                className="inline-flex items-center justify-center gap-2 text-sm bg-accent text-white px-4 py-2 rounded-lg hover:bg-accent-dark transition-colors"
               >
                 Download resume
               </a>
@@ -240,7 +240,7 @@ export default function ResumePage() {
                 href={RESUME_DRIVE_FOLDER}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs text-[#0A7BFF] hover:underline text-center"
+                className="text-xs text-accent hover:underline text-center"
               >
                 Browse the resume folder →
               </a>

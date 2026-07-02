@@ -44,13 +44,13 @@ export default function TorilabShowcase() {
   const current = apps.find((a) => a.id === activeId)!;
 
   return (
-    <div className="border border-[#D8DFEA] rounded-2xl bg-white overflow-hidden mb-10">
+    <div className="border border-border rounded-2xl bg-bg-card overflow-hidden mb-10">
       {/* Card header + tab bar */}
-      <div className="px-6 pt-6 pb-0 border-b border-[#D8DFEA]">
-        <p className="text-xs font-semibold text-[#5A2E12] uppercase tracking-wide mb-1">
+      <div className="px-6 pt-6 pb-0 border-b border-border">
+        <p className="text-xs font-semibold text-muted uppercase tracking-wide mb-1">
           TORILAB · March 2025 – Present
         </p>
-        <p className="text-sm text-[#05070D] mb-5">
+        <p className="text-sm text-text mb-5">
           At TORILAB I support three AI-powered apps with data analytics, BI dashboards, and product intelligence.
         </p>
         <div className="flex gap-0 -mb-px">
@@ -60,13 +60,13 @@ export default function TorilabShowcase() {
               onClick={() => setActiveId(app.id)}
               className={`relative flex items-center gap-2 px-5 py-3 text-sm font-medium transition-colors border-b-2 ${
                 activeId === app.id
-                  ? "border-[#0A7BFF] text-[#0A7BFF]"
-                  : "border-transparent text-[#5A2E12] hover:text-[#05070D]"
+                  ? "border-accent text-accent"
+                  : "border-transparent text-muted hover:text-text"
               }`}
             >
               {app.name}
               {app.badge && (
-                <span className="text-[10px] bg-[#0A7BFF] text-white px-1.5 py-0.5 rounded-full leading-none">
+                <span className="text-[10px] bg-accent text-white px-1.5 py-0.5 rounded-full leading-none">
                   {app.badge}
                 </span>
               )}
@@ -78,7 +78,7 @@ export default function TorilabShowcase() {
       {/* Tab content */}
       <div className="p-6 flex flex-col md:flex-row gap-6">
         {/* App image */}
-        <div className="md:w-1/2 relative rounded-xl overflow-hidden aspect-video img-zoom shrink-0 bg-[#F5F7FA] border border-[#D8DFEA]">
+        <div className="md:w-1/2 relative rounded-xl overflow-hidden aspect-video img-zoom shrink-0 bg-bg border border-border">
           <Image
             src={current.image}
             alt={current.name}
@@ -90,27 +90,27 @@ export default function TorilabShowcase() {
         {/* Details */}
         <div className="md:w-1/2 space-y-4">
           <div>
-            <h3 className="font-[family-name:var(--font-playfair)] text-xl font-bold text-[#05070D]">
+            <h3 className="font-[family-name:var(--font-playfair)] text-xl font-bold text-text">
               {current.name}
             </h3>
-            <p className="text-sm text-[#0A7BFF] font-medium mt-0.5">{current.tagline}</p>
+            <p className="text-sm text-accent font-medium mt-0.5">{current.tagline}</p>
           </div>
-          <p className="text-sm text-[#05070D] leading-relaxed">{current.description}</p>
+          <p className="text-sm text-text leading-relaxed">{current.description}</p>
           <div>
-            <p className="text-xs font-semibold text-[#5A2E12] uppercase tracking-wide mb-1.5">
+            <p className="text-xs font-semibold text-muted uppercase tracking-wide mb-1.5">
               My contribution
             </p>
-            <p className="text-sm text-[#05070D] leading-relaxed">{current.role}</p>
+            <p className="text-sm text-text leading-relaxed">{current.role}</p>
           </div>
           <div>
-            <p className="text-xs font-semibold text-[#5A2E12] uppercase tracking-wide mb-2">
+            <p className="text-xs font-semibold text-muted uppercase tracking-wide mb-2">
               Key outcomes
             </p>
             <ul className="space-y-1.5">
               {current.metrics.map((m) => (
                 <li
                   key={m}
-                  className="text-xs font-medium text-[#0A7BFF] bg-[#F5F7FA] px-3 py-1.5 rounded-lg"
+                  className="text-xs font-medium text-accent bg-bg px-3 py-1.5 rounded-lg"
                 >
                   {m}
                 </li>
