@@ -93,8 +93,6 @@ export default function WritingPage() {
                 {formatPostDate(featured.date)} · {featured.author}
               </p>
               <div className="mt-5 flex items-center justify-center gap-5 text-sm text-muted-2">
-                <span className="text-[#EF4444]">♥ 32</span>
-                <span>○ 16</span>
                 <span>{getReadingTime(featured.contentHtml)}</span>
               </div>
             </Link>

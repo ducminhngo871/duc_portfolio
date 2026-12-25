@@ -52,7 +52,7 @@ const projects: Project[] = [
   {
     id: "soccer-spatial",
     title: "Mapping Spatial Patterns in Soccer",
-    period: "March 2022 – May 2022",
+    period: "January 2022 – May 2022",
     description:
       "Used the Wyscout dataset covering five major European leagues in 2018. Applied linear mixed-effects models and created 100+ animated graphs with ggsoccer and gganimate to reveal stylistic differences between teams and leagues.",
     tags: ["R", "Sports Analytics"],

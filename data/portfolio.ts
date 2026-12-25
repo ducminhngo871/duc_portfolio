@@ -159,7 +159,7 @@ export const projects: ProjectCard[] = [
   },
   {
     title: "Soccer Spatial Analysis",
-    date: "March 2022 – May 2022",
+    date: "January 2022 – May 2022",
     tools: ["R", "ggsoccer", "gganimate", "Wyscout"],
     tags: ["R", "Sports", "Animation"],
     summary: "Academic Project: 5 European Leagues",
