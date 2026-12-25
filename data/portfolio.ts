@@ -143,6 +143,7 @@ export const projects: ProjectCard[] = [
     insight:
       "Built a dynamic asset-allocation framework for US equities, gold and crypto that emails weekly portfolio weights and trend signals, plus a research pipeline that ranks Vietnamese-listed companies. It combines market behavior, company fundamentals and macroeconomic conditions to identify market regimes.",
     color: "#EEF2FF",
+    image: "/images/quant-trade-vietnam.jpg",
   },
   {
     title: "Stock Price Prediction",
@@ -153,6 +154,7 @@ export const projects: ProjectCard[] = [
     insight:
       "Combined Kaggle S&P 500 data with live yfinance data, and caught a stock-split adjustment error where the two sources join. Benchmarked naive, Ridge, random forest and ARIMA models on a chronological split to prevent leakage, with automated data-integrity tests.",
     color: "#F0FDF4",
+    image: "/images/arima-stock.jpeg",
     link: "https://github.com/ducminhngo871/stock_price_prediction",
   },
   {
