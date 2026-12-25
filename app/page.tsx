@@ -1,12 +1,16 @@
 import Link from "next/link";
 import Image from "next/image";
 import FlipPortraitToggle from "@/components/FlipPortraitToggle";
+import MagazineHero from "@/components/portfolio/MagazineHero";
+import BlueprintHero from "@/components/portfolio/BlueprintHero";
+import SinglePageSections from "@/components/portfolio/SinglePageSections";
+import { metrics, resumeLinks } from "@/data/portfolio";
 
 const featuredWork = [
   {
     title: "BI Dashboards and LookML Models on GCP",
     summary:
-      "Built 15+ Looker dashboards and LookML models backed by SQL and Python automation, reducing report preparation time by 80%.",
+      "Built 50+ Looker dashboards and LookML models backed by SQL and Python automation, reducing report preparation time by 80%.",
     tools: ["Looker", "LookML", "GCP", "SQL", "Python"],
     impact: "80% faster reporting",
     slug: "torilab-bi-dashboards",
@@ -75,26 +79,15 @@ const projects = [
   },
 ];
 
-const metrics = [
-  "15+ Looker dashboards",
-  "80% faster reporting",
-  "15% marketing ROI uplift",
-  "50% DAU increase",
-  "60+ features tracked",
-  "95% PDF accuracy",
-  "10,000+ stores forecasted",
-  "47.35% ML stock return",
-];
-
 const workExperience = [
   {
     role: "Senior Data / Business Intelligence Analyst",
     company: "TORILAB",
     period: "March 2025 – Present",
-    note: "15+ dashboards · 80% faster reporting · 50% DAU increase",
+    note: "50+ dashboards · 80% faster reporting · 50% DAU increase",
   },
   {
-    role: "Team Leader AI - R&D",
+    role: "AI R&D Team Lead",
     company: "VNDIRECT",
     period: "February 2024 – March 2025",
     note: "95% PDF accuracy · 90% extraction speed · LLM sentiment model",
@@ -107,12 +100,33 @@ const workExperience = [
   },
 ];
 
+const teachingExperience = [
+  {
+    role: "Data Science Educator",
+    company: "Independent Instructor & Workshop Lead",
+    period: "June 2026 – Present",
+    note: "Up to 65 students per workshop · National Second Prize team",
+  },
+  {
+    role: "Academic Mentor & SAT / IELTS Instructor",
+    company: "Independent; Kachiusa Vietnam",
+    period: "2019 – Present",
+    note: "7+ years mentoring · University applications",
+  },
+];
+
 const schoolExperience = [
+  {
+    role: "Master of Science in Analytics (OMSA)",
+    company: "Georgia Institute of Technology",
+    period: "August 2026 – September 2029 (expected)",
+    note: "In progress",
+  },
   {
     role: "Data Science Major, Computer Science Minor",
     company: "Macalester College",
     period: "August 2018 – May 2022",
-    note: "GPA 3.9 · Best In-Show DataFest · #1 Kaggle Tabular Playground",
+    note: "GPA 3.9, Magna Cum Laude · Best In-Show DataFest · #1 Kaggle Tabular Playground",
   },
   {
     role: "Mathematics Specialized Class",
@@ -126,7 +140,7 @@ export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="hero-on-dark bg-[radial-gradient(circle_at_top_right,#0646B8_0%,#061B5F_42%,#05070D_100%)]">
+      <section className="only-signature hero-on-dark bg-[radial-gradient(circle_at_top_right,#0646B8_0%,#061B5F_42%,#05070D_100%)]">
         <div className="max-w-7xl mx-auto px-6 pt-16 pb-14 md:pt-20 md:pb-20">
           <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(360px,0.9fr)]">
           {/* Text */}
@@ -142,7 +156,7 @@ export default function HomePage() {
               understand users, and make better decisions.
             </p>
             <p className="hero-muted text-base md:text-lg leading-relaxed mb-10 max-w-3xl">
-              Senior Data / Business Intelligence Analyst with experience across Looker,
+              Data scientist with experience across Looker,
               LookML, GCP, SQL, Python, product tracking, marketing analytics, machine
               learning, and AI-powered data workflows.
             </p>
@@ -154,7 +168,7 @@ export default function HomePage() {
                 View my work
               </Link>
               <a
-                href="https://drive.google.com/uc?export=download&id=14C_N57dCt2BzTMtpAHH_LqFF2dds5-J1"
+                href={resumeLinks.download}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="border border-white/35 !text-white px-6 py-3 rounded-lg text-sm font-medium hover:border-white hover:bg-white/10 transition-colors"
@@ -204,6 +218,14 @@ export default function HomePage() {
         </div>
       </section>
 
+      <BlueprintHero />
+      <MagazineHero />
+
+      <div className="only-single">
+        <SinglePageSections />
+      </div>
+
+      <div className="only-multi">
       {/* Site Directory */}
       <section className="border-y border-border bg-bg-card">
         <div className="max-w-5xl mx-auto px-6 py-14">
@@ -367,9 +389,10 @@ export default function HomePage() {
           <h2 className="font-[family-name:var(--font-playfair)] text-3xl font-bold text-text mb-10">
             Experience
           </h2>
-          <div className="grid lg:grid-cols-2 gap-10">
+          <div className="grid lg:grid-cols-3 gap-10">
             {[
               { heading: "Work", items: workExperience },
+              { heading: "Teaching", items: teachingExperience },
               { heading: "School", items: schoolExperience },
             ].map((group) => (
               <div key={group.heading}>
@@ -424,6 +447,7 @@ export default function HomePage() {
           </a>
         </div>
       </section>
+      </div>
     </>
   );
 }

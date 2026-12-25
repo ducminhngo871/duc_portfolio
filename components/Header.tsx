@@ -2,28 +2,20 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
 import { useState } from "react";
+import NavLinks from "@/components/NavLinks";
 import ThemeToggle from "@/components/ThemeToggle";
-
-const navLinks = [
-  { href: "/work", label: "Portfolio" },
-  { href: "/projects", label: "Projects" },
-  { href: "/writing", label: "Writing" },
-  { href: "/about", label: "About" },
-  { href: "/resume", label: "Resume" },
-];
+import ViewSwitcher from "@/components/ViewSwitcher";
 
 export default function Header() {
-  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-bg/90 backdrop-blur border-b border-border">
-      <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+    <header className="site-header sticky top-0 z-50 bg-bg/90 backdrop-blur border-b border-border">
+      <div className="site-header-row max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
         <Link
           href="/"
-          className="group flex items-center gap-2.5 text-text hover:text-accent transition-colors"
+          className="site-brand group flex items-center gap-2.5 text-text hover:text-accent transition-colors"
           aria-label="Duc (Daniel) Ngo — home"
         >
           <Image
@@ -40,31 +32,25 @@ export default function Header() {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-7" aria-label="Main navigation">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`text-sm transition-colors ${
-                pathname === link.href
-                  ? "text-accent font-medium"
-                  : "text-muted hover:text-text"
-              }`}
-            >
-              {link.label}
-            </Link>
-          ))}
+        <nav className="desktop-nav hidden lg:flex items-center gap-7" aria-label="Main navigation">
+          <NavLinks
+            linkClassName="text-sm transition-colors"
+            activeClassName="text-accent font-medium"
+            idleClassName="text-muted hover:text-text"
+          />
           <a
             href="mailto:ducminhngo871@gmail.com"
             className="text-sm bg-accent text-white px-4 py-1.5 rounded-full hover:bg-accent-dark transition-colors"
           >
             Contact
           </a>
+          <ViewSwitcher />
           <ThemeToggle />
         </nav>
 
         {/* Mobile controls */}
-        <div className="flex items-center gap-1 md:hidden">
+        <div className="mobile-controls flex items-center gap-1 lg:hidden">
+        <ViewSwitcher />
         <ThemeToggle />
         <button
           className="p-2 text-muted hover:text-text transition-colors"
@@ -87,22 +73,15 @@ export default function Header() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="md:hidden border-t border-border bg-bg">
+        <div className="mobile-menu lg:hidden border-t border-border bg-bg">
           <nav className="max-w-5xl mx-auto px-6 py-4 flex flex-col gap-3" aria-label="Mobile navigation">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMenuOpen(false)}
-                className={`text-sm py-1 transition-colors ${
-                  pathname === link.href
-                    ? "text-accent font-medium"
-                    : "text-muted hover:text-text"
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
+            <NavLinks
+              showHome
+              onNavigate={() => setMenuOpen(false)}
+              linkClassName="text-sm py-1 transition-colors"
+              activeClassName="text-accent font-medium"
+              idleClassName="text-muted hover:text-text"
+            />
             <a
               href="mailto:ducminhngo871@gmail.com"
               className="text-sm text-accent font-medium py-1"

@@ -12,6 +12,7 @@
   --c-border: #D8DFEA;
   --c-accent: #0A7BFF;
   --c-accent-dark: #0646B8;
+  --c-highlight: #0646B8;
   color-scheme: light;
 }
 
@@ -25,6 +26,7 @@
   --c-border: #26324A;
   --c-accent: #3D93FF;
   --c-accent-dark: #67A8FF;
+  --c-highlight: #67A8FF;
   color-scheme: dark;
 }
 
@@ -37,6 +39,7 @@
   --color-border: var(--c-border);
   --color-accent: var(--c-accent);
   --color-accent-dark: var(--c-accent-dark);
+  --color-highlight: var(--c-highlight);
 
   --font-sans: var(--font-inter);
   --font-display: var(--font-playfair);
@@ -66,9 +69,17 @@ h1, h2, h3, h4, h5, h6 {
   color: inherit;
 }
 
-a {
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+/* Signature keeps plain-colored links. Unlayered, this outranks utilities such as
+   text-white and text-accent, which the other styles rely on. */
+:where(html:not([data-style="blueprint"], [data-style="magazine"])) a {
   color: inherit;
-  text-decoration: none;
 }
 
 /* The hero keeps a dark gradient background in BOTH themes, so its
@@ -224,5 +235,173 @@ a {
   * {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==== Portfolio styles and layouts ====
+   <html data-style="signature|blueprint|magazine" data-layout="multi|single">
+   is set before paint by lib/view-init.ts. Signature + multi is the default. */
+
+html:not([data-style="blueprint"]) .only-blueprint,
+html:not([data-style="magazine"]) .only-magazine,
+html:is([data-style="blueprint"], [data-style="magazine"]) .only-signature,
+html:not([data-layout="single"]) .only-single,
+html[data-layout="single"] .only-multi {
+  display: none !important;
+}
+
+/* Keep anchored sections clear of the sticky header */
+[id] {
+  scroll-margin-top: 5rem;
+}
+
+.portfolio-section {
+  border-top: 1px solid var(--c-border);
+}
+
+/* ---- Blueprint ---- */
+html[data-style="blueprint"] {
+  --c-bg: #F3F8FC;
+  --c-card: #FFFFFF;
+  --c-text: #0D1B2A;
+  --c-muted: #43566B;
+  --c-muted-2: #5C6F84;
+  --c-border: #C4D5E5;
+  --c-accent: #1259B0;
+  --c-accent-dark: #0D4488;
+  --c-accent-fill: #1259B0;
+  --c-highlight: #00695E;
+  --font-inter: var(--font-grotesk);
+  --font-playfair: var(--font-grotesk);
+}
+
+html[data-style="blueprint"].dark {
+  --c-bg: #071421;
+  --c-card: #0D2033;
+  --c-text: #E8F1FB;
+  --c-muted: #A0B5CC;
+  --c-muted-2: #8DA3BB;
+  --c-border: #234058;
+  --c-accent: #6BB3FF;
+  --c-accent-dark: #93C8FF;
+  --c-accent-fill: #1B6CC0;
+  --c-highlight: #5FE3C8;
+}
+
+html[data-style="blueprint"] body {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--c-border) 38%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--c-border) 38%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+html[data-style="blueprint"] :is(h1, h2, h3) {
+  letter-spacing: -0.02em;
+}
+
+html[data-style="blueprint"] .code {
+  font-family: var(--font-code), ui-monospace, monospace;
+}
+
+html[data-style="blueprint"] .section-head h2::before {
+  content: "# ";
+  color: var(--c-highlight);
+  font-family: var(--font-code), ui-monospace, monospace;
+}
+
+/* ---- Magazine ---- */
+html[data-style="magazine"] {
+  --c-bg: #EFF2EC;
+  --c-card: #FBFCF9;
+  --c-text: #20303C;
+  --c-muted: #50606B;
+  --c-muted-2: #5F6E78;
+  --c-border: #C3CEC8;
+  --c-accent: #23587C;
+  --c-accent-dark: #173F5B;
+  --c-accent-fill: #23587C;
+  --c-highlight: #A63C22;
+  --rail-width: 272px;
+  --font-inter: Georgia, "Times New Roman";
+  --font-playfair: var(--font-grotesk);
+}
+
+html[data-style="magazine"].dark {
+  --c-bg: #112737;
+  --c-card: #193548;
+  --c-text: #F7F0E6;
+  --c-muted: #C6CCCB;
+  --c-muted-2: #AAB6BA;
+  --c-border: #35556A;
+  --c-accent: #92C5DF;
+  --c-accent-dark: #B5D9EA;
+  --c-accent-fill: #2F6E96;
+  --c-highlight: #FFA184;
+}
+
+html[data-style="magazine"] :is(.rounded-xl, .rounded-2xl, .rounded-lg) {
+  border-radius: 3px;
+}
+
+/* Chapter rule under each section title */
+html[data-style="magazine"] .section-head {
+  border-bottom: 2px solid var(--c-text);
+  padding-bottom: 0.75rem;
+}
+
+.contents-rail {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .contents-rail {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    width: var(--rail-width);
+    overflow-y: auto;
+    border-right: 1px solid var(--c-border);
+    background: color-mix(in srgb, var(--c-accent) 10%, var(--c-bg));
+    padding: 1.5rem;
+  }
+  html[data-style="magazine"] body {
+    padding-left: var(--rail-width);
+  }
+  /* The rail already carries the name and links */
+  html[data-style="magazine"] .site-header :is(.site-brand, .desktop-nav > .only-multi, .desktop-nav > .only-single) {
+    display: none !important;
+  }
+  html[data-style="magazine"] .site-header-row {
+    justify-content: flex-end;
+  }
+}
+
+/* White text sits on the accent, so filled areas use a deeper shade */
+html:is([data-style="blueprint"], [data-style="magazine"]) .bg-accent {
+  background-color: var(--c-accent-fill);
+}
+html:is([data-style="blueprint"], [data-style="magazine"]) .hover\:bg-accent-dark:hover {
+  background-color: color-mix(in srgb, var(--c-accent-fill) 85%, black);
+}
+
+/* Single page has more links than the header fits below 1280px,
+   so it keeps the menu button until then */
+html[data-layout="single"] .site-header-row {
+  max-width: 80rem;
+}
+html[data-layout="single"] .desktop-nav {
+  gap: 1.15rem;
+}
+@media (max-width: 1279px) {
+  html[data-layout="single"]:not([data-style="magazine"]) .desktop-nav {
+    display: none;
+  }
+  html[data-layout="single"]:not([data-style="magazine"]) .mobile-controls {
+    display: flex;
+  }
+  html[data-layout="single"]:not([data-style="magazine"]) .mobile-menu {
+    display: block;
   }
 }

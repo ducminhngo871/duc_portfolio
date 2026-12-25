@@ -1,77 +1,57 @@
 import type { Metadata } from "next";
+import { certifications, experience, profile, resumeLinks, teaching } from "@/data/portfolio";
 
 export const metadata: Metadata = {
   title: "Resume | Duc (Daniel) Ngo",
   description:
-    "Resume for Duc (Daniel) Ngo, Senior Data / Business Intelligence Analyst.",
+    "Resume for Duc (Daniel) Ngo, Data Scientist in product and business analytics.",
 };
-
-const experience = [
-  {
-    company: "TORILAB",
-    role: "Senior Data / Business Intelligence Analyst",
-    period: "March 2025 – Present",
-    location: "Hanoi, Vietnam",
-    bullets: [
-      "Spearheaded the development of 15+ dynamic Looker dashboards and LookML models on GCP by leveraging complex SQL queries and Python scripts to automate core BI workflows, slashing report preparation time by 80%.",
-      "Orchestrated bi-weekly business reporting, presenting to C-suites and senior stakeholders on marketing performance, revenue impact, and AI market trends, driving a 15% uplift in marketing ROI and 50% increase in DAU.",
-      "Championed end-to-end event tracking for 60+ features by defining key metrics with design, aligning development instrumentation, and validating GCP data into LookML dashboards, boosting feature-adoption visibility by 40%.",
-    ],
-  },
-  {
-    company: "VNDIRECT",
-    role: "Team Leader AI - R&D",
-    period: "February 2024 – March 2025",
-    location: "Hanoi, Vietnam",
-    bullets: [
-      "Led a team of 5 members to tackle pressing issues in AI model development, ensuring timely delivery of high-quality solutions by fostering a collaborative and innovative team environment.",
-      "Achieved a 95% accuracy rate in developing a Word Detection from PDF Model, extracting key information while increasing extraction speed by 90% and reducing error rates by 25% using PaddleOCR and PyMuPDF.",
-      "Developed a stock sentiment model using LLM, attaining 90% accuracy and providing a comprehensive view based on forum user sentiment, offering a broader perspective on the overall market for customers.",
-    ],
-  },
-  {
-    company: "In4mation Insights",
-    role: "Marketing Data Analyst",
-    period: "July 2022 – November 2023",
-    location: "Needham, Massachusetts, USA",
-    bullets: [
-      "Employed predictive transaction data to deliver a comprehensive cost analysis of a new loyalty payment program, facilitating informed decision-making strategy.",
-      "Built an interactive Python script to predict future transactions for 10,000+ stores with 90% accuracy, optimizing machine learning models through extensive EDA using Python and SQL of 1M+ historical transactions from 2020 to 2022.",
-      "Presented actionable data-driven insights to stakeholders during weekly and monthly meetings, offering valuable guidance on dataset selection and playing a key role in driving substantial project improvements.",
-    ],
-  },
-];
 
 const projects = [
   {
-    title: "Stock Picking with Machine Learning",
-    team: "Team of 3",
+    title: "Quantitative Investment & Stock Selection",
+    team: "Team of 2",
     bullets: [
-      "Achieved a rate of return of 47.35% in 2021 for the top 20 highest companies, 21% higher than the S&P 500, using Lasso, Random Forest, and Stacking methods.",
-      "Constructed a complete financial dataset for S&P 500 companies from 1999 to 2021 from Yahoo Finance using Selenium, BeautifulSoup, and multiprocessing.",
+      "Built a dynamic asset-allocation framework for US equities, gold and crypto using rolling weekly and monthly correlations, delivering weekly portfolio weights and trend signals by email.",
+      "Constructed a fundamental research pipeline for Vietnamese-listed companies from quarterly and annual financial statements, ranking candidates and flagging unusual patterns.",
+    ],
+  },
+  {
+    title: "Stock Price Prediction",
+    team: "",
+    bullets: [
+      "Built an end-to-end forecasting project combining Kaggle S&P 500 data (2013–2018) with live yfinance data, and caught a stock-split adjustment error at the point where the two sources join.",
+      "Benchmarked naive, Ridge, random forest and ARIMA models on a chronological train/test split to prevent leakage, with an interactive Streamlit app and automated data-integrity tests.",
     ],
   },
   {
     title: "Soccer Spatial Analysis",
     team: "Team of 3",
     bullets: [
-      "Built spatial analysis of passing tendencies using linear mixed-effects and global slopes models for five major European leagues in 2018 using the Wyscout dataset.",
-      "Created 100+ animated graphs displaying passing tendencies, key passes and assists, and position zones for every match using ggsoccer and gganimate.",
+      "Modeled spatial passing patterns across the top 5 European leagues with linear mixed-effects and global-slope models on 2018 Wyscout event data.",
+      "Produced 100+ animated match visualizations of passing tendencies, key passes, assists and positional zones.",
+    ],
+  },
+  {
+    title: "Stock Picking with Machine Learning",
+    team: "Team of 3",
+    bullets: [
+      "Engineered an ensemble stock-selection model (Lasso, Random Forest, Stacking) whose top 20 picks returned 47.35% in 2021, compared with 29.19% for the S&P 500.",
+      "Assembled a 1999–2021 dataset of S&P 500 fundamentals, automating large-scale data collection with Selenium, BeautifulSoup and multiprocessing.",
     ],
   },
 ];
 
 const skills = {
-  Languages: "SQL, Python, LookML, Looker, R Studio, Power BI, Tableau, Java",
-  "Frameworks & Tools": "Azure Databricks, GCP, BigQuery, Pandas, XGBoost, CatBoost, Matplotlib, BeautifulSoup",
-  Certifications: "Google Professional Data Analytics, Machine Learning with Python, Analyze Data with SQL",
+  "Data Science & ML": "Python, SQL, R, Pandas, Scikit-learn, XGBoost, CatBoost, LLMs, NLP, time-series forecasting, segmentation",
+  "Statistics & Modeling": "Bayesian modeling, mixed-effects models, price elasticity, ensemble methods",
+  "Product & BI": "Looker, LookML, Tableau, Power BI, event tracking, product analytics, financial analytics",
+  "Cloud & Tools": "GCP BigQuery, Azure Databricks, Streamlit, Selenium, BeautifulSoup, PyMuPDF, PaddleOCR",
+  Certifications: certifications.join(", "),
 };
 
-const RESUME_DRIVE_FILE_ID = "1dWvZtEEq3JHbZKd-qx45kmB24rlWsqUw";
 const RESUME_DRIVE_FOLDER =
   "https://drive.google.com/drive/folders/19AXPcVM8b1pyYCRckwlrnlWafOgEk21E?usp=drive_link";
-const RESUME_DOWNLOAD_URL = `https://drive.google.com/uc?export=download&id=${RESUME_DRIVE_FILE_ID}`;
-const RESUME_VIEW_URL = `https://drive.google.com/file/d/${RESUME_DRIVE_FILE_ID}/view?usp=drive_link`;
 
 export default function ResumePage() {
   return (
@@ -83,12 +63,12 @@ export default function ResumePage() {
             Resume
           </h1>
           <p className="text-muted">
-            Senior Data / Business Intelligence Analyst
+            {profile.role}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3 self-start">
           <a
-            href={RESUME_DOWNLOAD_URL}
+            href={resumeLinks.download}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-accent text-white px-6 py-3 rounded-lg text-sm font-medium hover:bg-accent-dark transition-colors"
@@ -99,7 +79,7 @@ export default function ResumePage() {
             Download PDF
           </a>
           <a
-            href={RESUME_VIEW_URL}
+            href={resumeLinks.view}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center text-sm text-accent hover:underline"
@@ -112,13 +92,17 @@ export default function ResumePage() {
       <div className="grid md:grid-cols-3 gap-10">
         {/* Main resume */}
         <div className="md:col-span-2 space-y-12">
-          {/* Experience */}
-          <section>
+          {/* Work and teaching */}
+          {[
+            { heading: "Work Experience", items: experience },
+            { heading: "Teaching & Mentorship", items: teaching },
+          ].map((group) => (
+            <section key={group.heading}>
             <h2 className="text-xs font-semibold text-muted uppercase tracking-widest mb-6 pb-2 border-b border-border">
-              Work Experience
+              {group.heading}
             </h2>
             <div className="space-y-10">
-              {experience.map((job) => (
+              {group.items.map((job) => (
                 <div key={job.company}>
                   <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-1 mb-3">
                     <div>
@@ -142,6 +126,7 @@ export default function ResumePage() {
               ))}
             </div>
           </section>
+          ))}
 
           {/* Projects */}
           <section>
@@ -198,9 +183,12 @@ export default function ResumePage() {
             <h2 className="text-xs font-semibold text-muted uppercase tracking-widest mb-4 pb-2 border-b border-border">
               Education
             </h2>
+            <p className="font-semibold text-text text-sm">Georgia Institute of Technology</p>
+            <p className="text-xs text-accent">M.S. in Analytics (OMSA)</p>
+            <p className="text-xs text-muted mb-4">2026 – 2029 (expected)</p>
             <p className="font-semibold text-text text-sm">Macalester College</p>
             <p className="text-xs text-accent">Data Science, CS Minor</p>
-            <p className="text-xs text-muted">2018 – 2022 · GPA 3.9</p>
+            <p className="text-xs text-muted">2018 – 2022 · GPA 3.9, Magna Cum Laude</p>
             <ul className="mt-3 space-y-1 text-xs text-muted">
               <li>Best In-Show & Best Insight, 2022 DataFest</li>
               <li>#1 May 2021 Kaggle Tabular Playground</li>
@@ -229,7 +217,7 @@ export default function ResumePage() {
             </p>
             <div className="flex flex-col gap-2">
               <a
-                href={RESUME_DOWNLOAD_URL}
+                href={resumeLinks.download}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 text-sm bg-accent text-white px-4 py-2 rounded-lg hover:bg-accent-dark transition-colors"

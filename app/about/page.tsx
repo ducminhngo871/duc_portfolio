@@ -3,59 +3,21 @@ import Image from "next/image";
 import Link from "next/link";
 import EducationPhotos from "@/components/EducationPhotos";
 import FlipPortraitToggle from "@/components/FlipPortraitToggle";
+import {
+  bio,
+  certifications,
+  highSchoolPhotos,
+  interests,
+  macalesterPhotos,
+  principles,
+  skillGroups,
+} from "@/data/portfolio";
 
 export const metadata: Metadata = {
   title: "About | Duc (Daniel) Ngo",
   description:
-    "Data and BI analyst who enjoys turning messy business questions into systems that teams can actually use.",
+    "Data scientist who enjoys turning messy business questions into systems that teams can actually use.",
 };
-
-const skillGroups = [
-  {
-    category: "Business Intelligence & Analytics",
-    skills: [
-      "Looker", "LookML", "Power BI", "Tableau",
-      "Business Reporting", "KPI Design", "Stakeholder Communication",
-    ],
-  },
-  {
-    category: "Data & Engineering",
-    skills: [
-      "SQL", "Python", "GCP", "BigQuery", "Azure Databricks",
-      "Pandas", "Data Pipelines", "Automation",
-    ],
-  },
-  {
-    category: "Machine Learning & AI",
-    skills: [
-      "XGBoost", "CatBoost", "Lasso", "Random Forest", "Stacking",
-      "LLM Sentiment Analysis", "OCR", "PaddleOCR", "PyMuPDF",
-    ],
-  },
-  {
-    category: "Visualization & Communication",
-    skills: [
-      "Matplotlib", "R", "R Studio", "ggsoccer", "gganimate",
-      "Data Storytelling", "Dashboarding", "Geospatial Visualization",
-    ],
-  },
-  {
-    category: "Web & Data Collection",
-    skills: [
-      "BeautifulSoup", "Selenium", "Multiprocessing", "Web Scraping",
-    ],
-  },
-];
-
-const interests = [
-  "Data visualization experiments",
-  "Building analytics systems from scratch",
-  "Bayesian modeling and forecasting",
-  "Soccer analytics and sports data",
-  "Reading, especially on systems thinking, economics, and technology",
-  "3D terrain mapping with Rayshader",
-  "Playing piano",
-];
 
 export default function AboutPage() {
   return (
@@ -108,31 +70,9 @@ export default function AboutPage() {
         {/* Main content */}
         <div className="md:col-span-2">
           <div className="prose prose-slate max-w-none space-y-5 text-text text-base leading-relaxed">
-            <p>
-              I&apos;m Duc, though I also go by Daniel. I&apos;m a data and BI analyst
-              who enjoys turning messy business questions into systems that people can
-              actually use.
-            </p>
-            <p>
-              My work sits between analytics, product thinking, and business
-              communication: defining metrics, building dashboards, validating data,
-              creating models, and explaining what the numbers mean. Recently, I&apos;ve
-              worked on Looker and LookML dashboards on GCP, product event tracking,
-              executive business reporting, and AI-powered data workflows.
-            </p>
-            <p>
-              Before TORILAB, I led an AI R&D team at VNDIRECT, where we built
-              production-grade PDF extraction models and LLM-based sentiment analysis
-              tools for financial customers. Before that, I worked as a Marketing Data
-              Analyst at In4mation Insights in Massachusetts, where I built forecasting
-              models for retail transaction data and presented insights directly to
-              stakeholders.
-            </p>
-            <p>
-              I studied Data Science at Macalester College in Saint Paul, Minnesota,
-              with a Computer Science minor. I graduated with a 3.9 GPA and won Best
-              In-Show and Best Insight at the 2022 DataFest Competition.
-            </p>
+            {bio.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
             <p>
               Outside of work, I like exploring visualization challenges, reading, and
               building small projects that help me understand data from different angles.
@@ -155,24 +95,7 @@ export default function AboutPage() {
               What I care about
             </h2>
             <div className="grid sm:grid-cols-2 gap-4">
-              {[
-                {
-                  title: "Analytics systems, not just reports",
-                  desc: "I think the best analytics work creates infrastructure: semantic layers, tracking frameworks, and reliable pipelines. Not one-off answers.",
-                },
-                {
-                  title: "Business clarity through data",
-                  desc: "I care about making data useful for the people who make decisions, not just the people who analyze it. That means simplicity, storytelling, and context.",
-                },
-                {
-                  title: "Honest measurement",
-                  desc: "I'm skeptical of metrics that look good but don't measure anything real. I try to define metrics that are actionable, not just trackable.",
-                },
-                {
-                  title: "Continuous learning",
-                  desc: "BI, AI, and data are all moving fast. I read, experiment, and build side projects to stay current and build genuine understanding.",
-                },
-              ].map((item) => (
+              {principles.map((item) => (
                 <div
                   key={item.title}
                   className="p-5 rounded-xl border border-border bg-bg-card card-hover"
@@ -191,6 +114,14 @@ export default function AboutPage() {
             </h2>
             <div className="space-y-6">
               <div className="border border-border rounded-xl bg-bg-card p-6">
+                <p className="font-semibold text-text">Georgia Institute of Technology</p>
+                <p className="text-accent text-sm">Master of Science in Analytics (OMSA)</p>
+                <p className="text-xs text-muted mt-1">
+                  Atlanta, Georgia · August 2026 – September 2029 (expected)
+                </p>
+              </div>
+
+              <div className="border border-border rounded-xl bg-bg-card p-6">
                 <p className="font-semibold text-text">Macalester College</p>
                 <p className="text-accent text-sm">
                   Data Science Major, Computer Science Minor
@@ -199,34 +130,14 @@ export default function AboutPage() {
                   Saint Paul, Minnesota · August 2018 – May 2022
                 </p>
                 <ul className="mt-4 space-y-1 text-sm text-muted">
-                  <li>GPA: 3.9 / 4.0</li>
+                  <li>GPA: 3.9 / 4.0, Magna Cum Laude</li>
                   <li>Best In-Show & Best Insight, 2022 DataFest Competition</li>
                   <li>#1, May 2021 Kaggle Tabular Playground</li>
+                  <li>Teaching Assistant for Machine Learning, Linear Algebra and Calculus III (2020–2022)</li>
                 </ul>
 
                 <EducationPhotos
-                  photos={[
-                    {
-                      src: "/images/graduation-1.jpg",
-                      alt: "Duc at Macalester College graduation",
-                      caption: "Graduation Day · Macalester College, 2022",
-                    },
-                    {
-                      src: "/images/graduation-2.jpg",
-                      alt: "Duc graduating from Macalester",
-                      caption: "Commencement · Data Science, Class of 2022",
-                    },
-                    {
-                      src: "/images/macalester-pic1.jpeg",
-                      alt: "Duc with Macalester friends at dinner",
-                      caption: "Macalester College · with friends",
-                    },
-                    {
-                      src: "/images/macalester-group.jpeg",
-                      alt: "Duc with Macalester classmates",
-                      caption: "With friends at Macalester",
-                    },
-                  ]}
+                  photos={macalesterPhotos}
                 />
               </div>
 
@@ -241,13 +152,7 @@ export default function AboutPage() {
 
                 <EducationPhotos
                   gridClassName="grid grid-cols-1 sm:max-w-xs gap-3 mt-6"
-                  photos={[
-                    {
-                      src: "/images/amsterdam-hs.jpg",
-                      alt: "Duc at Hanoi-Amsterdam High School",
-                      caption: "Hanoi-Amsterdam High School · Class of 2018",
-                    },
-                  ]}
+                  photos={highSchoolPhotos}
                 />
               </div>
             </div>
@@ -367,9 +272,9 @@ export default function AboutPage() {
               Certifications
             </p>
             <ul className="space-y-2 text-sm text-text">
-              <li>Google Professional Data Analytics</li>
-              <li>Machine Learning with Python</li>
-              <li>Analyze Data with SQL</li>
+              {certifications.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
             </ul>
           </div>
 

@@ -43,7 +43,7 @@ const projects: Project[] = [
     title: "Stock Picking with Machine Learning",
     period: "March 2022 – May 2022",
     description:
-      "Built a financial dataset for S&P 500 companies from 1999 to 2021 by scraping Yahoo Finance. Evaluated Lasso, Random Forest, and Stacking models based on backtested returns. The top 20 picks returned 47.35% in 2021, beating the S&P 500 by 21%.",
+      "Built a financial dataset for S&P 500 companies from 1999 to 2021 by scraping Yahoo Finance. Evaluated Lasso, Random Forest, and Stacking models based on backtested returns. The top 20 picks returned 47.35% in 2021, compared with 29.19% for the S&P 500.",
     tags: ["Python", "Finance", "Machine Learning"],
     tools: ["Python", "Lasso", "Random Forest", "Stacking", "Selenium"],
     link: "https://sp500predictionprofit.netlify.app/",
